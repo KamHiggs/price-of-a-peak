@@ -1,0 +1,12 @@
+{
+  "ternary_traces": 10647,
+  "hard_games": 15,
+  "ramp_100": {
+    "fixed": 100,
+    "adaptive": 51,
+    "answer": [
+      4,
+      0
+    ]
+  }
+}

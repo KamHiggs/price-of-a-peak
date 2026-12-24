@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="454" viewBox="0 0 1100 454" role="img" aria-labelledby="t d">
+<title id="t">100 reports in one batch. 51 with one follow-up.</title>
+<desc id="d">For 100 rolling windows with reductions 0 to 99 and exact integer readings, each square represents one report in the worst case. A fixed plan needs 100. A two-round strategy needs 50 pair reports and at most one tie check. Both return the peak and earliest start.</desc>
+<defs>
+<radialGradient id="night" cx="0.15" cy="0" r="1"><stop stop-color="#3c2412"/><stop offset="1" stop-color="#120f0c"/></radialGradient>
+<pattern id="a" x="0" y="0" width="26" height="26" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="20" height="20" rx="4" fill="#f3bd6a"/></pattern>
+<pattern id="b" x="0" y="0" width="26" height="26" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="20" height="20" rx="4" fill="#8ce0c5"/></pattern>
+</defs>
+<rect width="1100" height="454" fill="url(#night)" rx="22"/>
+<g font-family="Arial, sans-serif" fill="#ffefd7">
+<g font-size="16" font-weight="bold" letter-spacing="3" fill="#f3bd6a"><text x="44" y="46">HIGGS AI   /   THE PRICE OF A PEAK</text><text x="1055" y="46" text-anchor="end">LEAN 4   ·   UNIT GRID</text></g>
+<text x="42" y="108" font-family="Georgia,serif" font-size="49">What is <tspan font-style="italic" fill="#ffda93">one follow-up</tspan> worth?</text>
+<text x="44" y="148" font-size="21" fill="#ecd8b6">100 rolling windows. Reductions rise by one unit per start. Exact integer readings.</text>
+<g font-size="21"><text x="44" y="218">Fixed batch</text><text x="44" y="247" fill="#dbc6a2" font-size="17">All questions at once</text>
+<text x="44" y="337">Two rounds</text><text x="44" y="366" fill="#dbc6a2" font-size="17">50 pairs + 1 tie check</text></g>
+<rect x="260" y="182" width="650" height="104" fill="url(#a)"/>
+<rect x="260" y="312" width="650" height="52" fill="url(#b)"/>
+<rect x="261" y="365" width="20" height="20" rx="4" fill="#fff1cf"/>
+<path d="M266 375h10m-5-5v10" stroke="#302416" stroke-width="2"/>
+<g font-family="Georgia,serif" font-size="70" text-anchor="end"><text fill="#f3bd6a" x="1056" y="252">100</text><text fill="#8ce0c5" x="1056" y="360">51</text></g>
+<text x="44" y="426" font-size="18" fill="#d9c4a4">Each square is one report in the worst case. Both plans recover the peak and its earliest start.</text>
+</g></svg>

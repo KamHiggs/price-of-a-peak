@@ -1,0 +1,207 @@
+{
+  "excluded": {
+    "research-2016-02": [
+      1786,
+      2784
+    ],
+    "research-2017-06": [
+      377,
+      2880
+    ],
+    "warehouse-2015-11": [
+      264,
+      2880
+    ],
+    "warehouse-2017-10": [
+      1144,
+      2976
+    ]
+  },
+  "full": {
+    "research-2016-03": {
+      "n": 2976,
+      "flagged": 0,
+      "negative": 0
+    },
+    "research-2016-04": {
+      "n": 2880,
+      "flagged": 0,
+      "negative": 0
+    },
+    "research-2016-05": {
+      "n": 2976,
+      "flagged": 0,
+      "negative": 0
+    },
+    "research-2016-06": {
+      "n": 2880,
+      "flagged": 0,
+      "negative": 0
+    },
+    "research-2016-07": {
+      "n": 2976,
+      "flagged": 0,
+      "negative": 0
+    },
+    "research-2016-08": {
+      "n": 2976,
+      "flagged": 0,
+      "negative": 0
+    },
+    "research-2016-09": {
+      "n": 2880,
+      "flagged": 0,
+      "negative": 0
+    },
+    "research-2016-10": {
+      "n": 2976,
+      "flagged": 188,
+      "negative": 0
+    },
+    "research-2016-11": {
+      "n": 2880,
+      "flagged": 0,
+      "negative": 0
+    },
+    "research-2016-12": {
+      "n": 2976,
+      "flagged": 0,
+      "negative": 0
+    },
+    "research-2017-01": {
+      "n": 2976,
+      "flagged": 0,
+      "negative": 0
+    },
+    "research-2017-02": {
+      "n": 2688,
+      "flagged": 0,
+      "negative": 0
+    },
+    "research-2017-03": {
+      "n": 2976,
+      "flagged": 5,
+      "negative": 0
+    },
+    "research-2017-04": {
+      "n": 2880,
+      "flagged": 2,
+      "negative": 0
+    },
+    "research-2017-05": {
+      "n": 2976,
+      "flagged": 0,
+      "negative": 0
+    },
+    "warehouse-2015-12": {
+      "n": 2976,
+      "flagged": 0,
+      "negative": 0
+    },
+    "warehouse-2016-01": {
+      "n": 2976,
+      "flagged": 0,
+      "negative": 0
+    },
+    "warehouse-2016-02": {
+      "n": 2784,
+      "flagged": 0,
+      "negative": 0
+    },
+    "warehouse-2016-03": {
+      "n": 2976,
+      "flagged": 1318,
+      "negative": 0
+    },
+    "warehouse-2016-04": {
+      "n": 2880,
+      "flagged": 313,
+      "negative": 0
+    },
+    "warehouse-2016-05": {
+      "n": 2976,
+      "flagged": 1302,
+      "negative": 0
+    },
+    "warehouse-2016-06": {
+      "n": 2880,
+      "flagged": 1470,
+      "negative": 0
+    },
+    "warehouse-2016-07": {
+      "n": 2976,
+      "flagged": 476,
+      "negative": 0
+    },
+    "warehouse-2016-08": {
+      "n": 2976,
+      "flagged": 0,
+      "negative": 0
+    },
+    "warehouse-2016-09": {
+      "n": 2880,
+      "flagged": 0,
+      "negative": 0
+    },
+    "warehouse-2016-10": {
+      "n": 2976,
+      "flagged": 0,
+      "negative": 0
+    },
+    "warehouse-2016-11": {
+      "n": 2880,
+      "flagged": 0,
+      "negative": 0
+    },
+    "warehouse-2016-12": {
+      "n": 2976,
+      "flagged": 0,
+      "negative": 0
+    },
+    "warehouse-2017-01": {
+      "n": 2976,
+      "flagged": 0,
+      "negative": 0
+    },
+    "warehouse-2017-02": {
+      "n": 2688,
+      "flagged": 0,
+      "negative": 0
+    },
+    "warehouse-2017-03": {
+      "n": 2976,
+      "flagged": 0,
+      "negative": 0
+    },
+    "warehouse-2017-04": {
+      "n": 2880,
+      "flagged": 0,
+      "negative": 0
+    },
+    "warehouse-2017-05": {
+      "n": 2976,
+      "flagged": 0,
+      "negative": 0
+    },
+    "warehouse-2017-06": {
+      "n": 2880,
+      "flagged": 0,
+      "negative": 0
+    },
+    "warehouse-2017-07": {
+      "n": 2976,
+      "flagged": 0,
+      "negative": 0
+    },
+    "warehouse-2017-08": {
+      "n": 2976,
+      "flagged": 0,
+      "negative": 0
+    },
+    "warehouse-2017-09": {
+      "n": 2880,
+      "flagged": 0,
+      "negative": 0
+    }
+  }
+}

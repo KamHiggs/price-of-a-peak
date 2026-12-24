@@ -1,0 +1,48 @@
+{
+  "calls": 3,
+  "bounds": [
+    {
+      "cost": 4,
+      "blocks": 2,
+      "depth": 2,
+      "witness": 2,
+      "calls": 2
+    },
+    {
+      "cost": 8,
+      "blocks": 1,
+      "depth": 1,
+      "witness": 1,
+      "calls": 1
+    }
+  ],
+  "queries": [
+    {
+      "cost": 4,
+      "runs": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "cost": 4,
+      "runs": [
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "cost": 8,
+      "runs": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  ]
+}

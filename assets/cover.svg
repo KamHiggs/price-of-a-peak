@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="title desc">
+<title id="title">The Price of a Peak</title><desc id="desc">Exact whole units, 100 rolling windows with cuts 0 through 99. The worst-case fixed budget is 100 reports. An adaptive batch needs 50 pair reports plus one possible tie check. With half units both need 100.</desc>
+<defs>
+<radialGradient id="lake" cx="78%" cy="30%" r="82%"><stop stop-color="#194237"/><stop offset="1" stop-color="#0c100e"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe8b4"/><stop offset="1" stop-color="#d99644"/></linearGradient>
+<linearGradient id="green"><stop stop-color="#aff3d3"/><stop offset="1" stop-color="#65ceae"/></linearGradient>
+<pattern id="mesh" patternUnits="userSpaceOnUse" width="29" height="29"><path d="M0 29V0H29" fill="none" stroke="#bcf1d5" opacity=".048"/></pattern>
+<g id="row"><rect x="0" width="17" height="11" rx="2"/><rect x="21" width="17" height="11" rx="2"/><rect x="42" width="17" height="11" rx="2"/><rect x="63" width="17" height="11" rx="2"/><rect x="84" width="17" height="11" rx="2"/><rect x="105" width="17" height="11" rx="2"/><rect x="126" width="17" height="11" rx="2"/><rect x="147" width="17" height="11" rx="2"/><rect x="168" width="17" height="11" rx="2"/><rect x="189" width="17" height="11" rx="2"/></g>
+<g id="fifty"><use href="#row" y="0"/><use href="#row" y="16"/><use href="#row" y="32"/><use href="#row" y="48"/><use href="#row" y="64"/></g>
+</defs>
+<rect width="1280" height="640" fill="url(#lake)"/><rect width="1280" height="640" fill="url(#mesh)"/>
+<g fill="none" opacity=".32" stroke="#688371"><circle cx="983" cy="317" r="375"/><circle cx="983" cy="317" r="390" stroke-dasharray="1.5 10"/><circle cx="983" cy="317" r="407"/></g>
+<path d="M58 115H1222M58 515H1222" stroke="#627567"/>
+<g font-family="Georgia,serif" fill="#fff1d9">
+<text x="58" y="80" font-size="40" letter-spacing="-1" fill="#ffd997">Higgs AI</text>
+<text x="55" y="251" font-size="82" letter-spacing="-4">The Price</text><text x="55" y="343" font-style="italic" fill="#fbd38a" font-size="92" letter-spacing="-5">of a Peak</text>
+<g font-family="Helvetica,Arial,sans-serif" font-size="28"><text x="60" y="418">Find the peak and its first timestamp.</text><text x="60" y="460" fill="#c7d0c5">What is one follow-up worth?</text></g>
+<g font-family="Menlo,monospace" font-weight="bold" letter-spacing="2.2" font-size="17">
+<text x="1220" y="74" text-anchor="end" fill="#a2e7ce">GREEN DOOR   /   02     +     LEAN 4</text>
+<text x="721" y="179" fill="#efcf98">FIXED BATCH</text><text x="997" y="179" fill="#8de6cb">ADAPTIVE</text></g>
+<g font-size="122" letter-spacing="-6"><text x="715" y="291" fill="#ffd696">100</text><text x="993" y="291" fill="#a0f0d5">51</text></g>
+<g transform="translate(721,319)"><use href="#fifty" fill="url(#gold)"/><use href="#fifty" y="80" fill="url(#gold)"/></g>
+<g transform="translate(997,319)"><use href="#fifty" fill="url(#green)"/><use href="#fifty" y="80" fill="#344c42"/><rect y="80" width="17" height="11" rx="2" fill="#fff9e3"/><rect x="-3" y="77" width="23" height="17" rx="4" fill="none" stroke="#fff5bc"/></g>
+<g font-size="23" font-family="Helvetica,Arial,sans-serif">
+<text x="60" y="564" fill="#e4e2cf">Worst-case reports · 100 rolling windows · cuts 0 to 99 · whole units</text>
+<text x="60" y="601" fill="#98e3cf">Allow half units and both need 100.</text>
+<text x="1220" y="564" text-anchor="end" fill="#fff1d9">50 pairs + 1 tie check</text>
+</g></g></svg>

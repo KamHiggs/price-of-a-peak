@@ -1,0 +1,101 @@
+{
+  "request": {
+    "cuts": [
+      0,
+      4,
+      4,
+      0
+    ],
+    "length": 2,
+    "capacity": 2
+  },
+  "queries": [
+    {
+      "cost": 4,
+      "runs": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "cost": 4,
+      "runs": [
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "cost": 8,
+      "runs": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  ],
+  "worlds": [
+    {
+      "readings": [
+        4,
+        8,
+        8,
+        4
+      ],
+      "answers": [
+        [
+          12,
+          0
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          16,
+          1
+        ]
+      ],
+      "adjusted": [
+        8,
+        0
+      ]
+    },
+    {
+      "readings": [
+        4,
+        8,
+        8,
+        6
+      ],
+      "answers": [
+        [
+          12,
+          0
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          16,
+          1
+        ]
+      ],
+      "adjusted": [
+        10,
+        2
+      ]
+    }
+  ],
+  "same_query_indices": [
+    0,
+    2
+  ],
+  "decisive_query_index": 1,
+  "contract": "Zero-based inclusive raw ranges. Take union before forming windows. One [sum, earliest start] per query. All values in integer units."
+}

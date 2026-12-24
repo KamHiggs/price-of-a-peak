@@ -1,0 +1,3 @@
+# Additional control after inspecting the reuse results
+
+We saw a large asymmetry and the fresh adaptive control sometimes needed far fewer reports than worst-case repair. Add a control using the supplied values. Bound every survivor by each containing report and its earliest tie. Discard starts that cannot beat the best repriced observed winner. Count the remaining single-window checks, the bound plus first fit on residual blocks and the bound plus cyclic packing, on the same 370 schedule swaps. Recheck the answer against the full scan. Test arbitrary caches on generated examples too. These follow-up numbers are exploratory and conditional on the first batch having been run. No claim of instance optimality.

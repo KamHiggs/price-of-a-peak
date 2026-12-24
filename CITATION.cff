@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the exact commit or version and separately credit the source data. Kamden Higgs directed the research. Codex developed the implementation and Lean proofs with AI-assisted critique."
+title: "The Price of a Peak"
+type: software
+authors:
+  - family-names: Higgs
+    given-names: Kamden
+    affiliation: Higgs AI LLC
+    orcid: "https://orcid.org/0009-0008-4644-6274"
+version: "0.1.0"
+date-released: "2026-12-24"
+repository-code: "https://github.com/KamHiggs/price-of-a-peak"
+license: [MIT, CC-BY-4.0]
+keywords:
+  - query complexity
+  - rolling sums
+  - aggregate queries
+  - interval graphs
+  - Lean 4
+  - max-plus algebra

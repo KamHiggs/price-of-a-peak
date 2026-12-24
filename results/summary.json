@@ -1,0 +1,343 @@
+{
+  "games": 8064,
+  "world_entries": 19122,
+  "action_columns": 129160,
+  "random_cases": 3000,
+  "strict_batch_improvements": 166,
+  "rejected": 10,
+  "replays": 925,
+  "batch_ties": 925,
+  "adaptive_ties": 925,
+  "initial": {
+    "cases": 148,
+    "changed": 16,
+    "by_capacity": {
+      "1": {
+        "runs": {
+          "calls": 3996,
+          "ranges": 3996,
+          "bytes": 49278
+        },
+        "first": {
+          "calls": 2923,
+          "ranges": 2923,
+          "bytes": 35985
+        },
+        "cyclic": {
+          "calls": 2923,
+          "ranges": 2923,
+          "bytes": 35985
+        },
+        "runs_early": {
+          "calls": 247,
+          "ranges": 247,
+          "bytes": 2641
+        },
+        "first_early": {
+          "calls": 247,
+          "ranges": 247,
+          "bytes": 2641
+        },
+        "cyclic_early": {
+          "calls": 247,
+          "ranges": 247,
+          "bytes": 2641
+        }
+      },
+      "2": {
+        "runs": {
+          "calls": 2364,
+          "ranges": 3996,
+          "bytes": 47646
+        },
+        "first": {
+          "calls": 1883,
+          "ranges": 2923,
+          "bytes": 34945
+        },
+        "cyclic": {
+          "calls": 1883,
+          "ranges": 2923,
+          "bytes": 34945
+        },
+        "runs_early": {
+          "calls": 201,
+          "ranges": 247,
+          "bytes": 2595
+        },
+        "first_early": {
+          "calls": 201,
+          "ranges": 247,
+          "bytes": 2595
+        },
+        "cyclic_early": {
+          "calls": 201,
+          "ranges": 247,
+          "bytes": 2595
+        }
+      },
+      "4": {
+        "runs": {
+          "calls": 1624,
+          "ranges": 3996,
+          "bytes": 46906
+        },
+        "first": {
+          "calls": 1439,
+          "ranges": 2923,
+          "bytes": 34501
+        },
+        "cyclic": {
+          "calls": 1439,
+          "ranges": 2923,
+          "bytes": 34501
+        },
+        "runs_early": {
+          "calls": 185,
+          "ranges": 247,
+          "bytes": 2579
+        },
+        "first_early": {
+          "calls": 185,
+          "ranges": 247,
+          "bytes": 2579
+        },
+        "cyclic_early": {
+          "calls": 185,
+          "ranges": 247,
+          "bytes": 2579
+        }
+      },
+      "8": {
+        "runs": {
+          "calls": 1254,
+          "ranges": 3996,
+          "bytes": 46536
+        },
+        "first": {
+          "calls": 1217,
+          "ranges": 2923,
+          "bytes": 34279
+        },
+        "cyclic": {
+          "calls": 1217,
+          "ranges": 2923,
+          "bytes": 34279
+        },
+        "runs_early": {
+          "calls": 177,
+          "ranges": 247,
+          "bytes": 2571
+        },
+        "first_early": {
+          "calls": 177,
+          "ranges": 247,
+          "bytes": 2571
+        },
+        "cyclic_early": {
+          "calls": 177,
+          "ranges": 247,
+          "bytes": 2571
+        }
+      },
+      "all": {
+        "runs": {
+          "calls": 1032,
+          "ranges": 3996,
+          "bytes": 46314
+        },
+        "first": {
+          "calls": 1032,
+          "ranges": 2923,
+          "bytes": 34094
+        },
+        "cyclic": {
+          "calls": 1032,
+          "ranges": 2923,
+          "bytes": 34094
+        },
+        "runs_early": {
+          "calls": 169,
+          "ranges": 247,
+          "bytes": 2563
+        },
+        "first_early": {
+          "calls": 169,
+          "ranges": 247,
+          "bytes": 2563
+        },
+        "cyclic_early": {
+          "calls": 169,
+          "ranges": 247,
+          "bytes": 2563
+        }
+      }
+    }
+  },
+  "targeted": {
+    "cases": 37,
+    "changed": 37,
+    "by_capacity": {
+      "1": {
+        "runs": {
+          "calls": 1221,
+          "ranges": 1221,
+          "bytes": 14613
+        },
+        "first": {
+          "calls": 703,
+          "ranges": 703,
+          "bytes": 8365
+        },
+        "cyclic": {
+          "calls": 703,
+          "ranges": 703,
+          "bytes": 8365
+        },
+        "runs_early": {
+          "calls": 834,
+          "ranges": 834,
+          "bytes": 10002
+        },
+        "first_early": {
+          "calls": 631,
+          "ranges": 631,
+          "bytes": 7503
+        },
+        "cyclic_early": {
+          "calls": 631,
+          "ranges": 631,
+          "bytes": 7503
+        }
+      },
+      "2": {
+        "runs": {
+          "calls": 629,
+          "ranges": 1221,
+          "bytes": 14021
+        },
+        "first": {
+          "calls": 407,
+          "ranges": 703,
+          "bytes": 8069
+        },
+        "cyclic": {
+          "calls": 407,
+          "ranges": 703,
+          "bytes": 8069
+        },
+        "runs_early": {
+          "calls": 454,
+          "ranges": 834,
+          "bytes": 9622
+        },
+        "first_early": {
+          "calls": 367,
+          "ranges": 631,
+          "bytes": 7239
+        },
+        "cyclic_early": {
+          "calls": 367,
+          "ranges": 631,
+          "bytes": 7239
+        }
+      },
+      "4": {
+        "runs": {
+          "calls": 333,
+          "ranges": 1221,
+          "bytes": 13725
+        },
+        "first": {
+          "calls": 259,
+          "ranges": 703,
+          "bytes": 7921
+        },
+        "cyclic": {
+          "calls": 259,
+          "ranges": 703,
+          "bytes": 7921
+        },
+        "runs_early": {
+          "calls": 264,
+          "ranges": 834,
+          "bytes": 9432
+        },
+        "first_early": {
+          "calls": 235,
+          "ranges": 631,
+          "bytes": 7107
+        },
+        "cyclic_early": {
+          "calls": 235,
+          "ranges": 631,
+          "bytes": 7107
+        }
+      },
+      "8": {
+        "runs": {
+          "calls": 185,
+          "ranges": 1221,
+          "bytes": 13577
+        },
+        "first": {
+          "calls": 185,
+          "ranges": 703,
+          "bytes": 7847
+        },
+        "cyclic": {
+          "calls": 185,
+          "ranges": 703,
+          "bytes": 7847
+        },
+        "runs_early": {
+          "calls": 169,
+          "ranges": 834,
+          "bytes": 9337
+        },
+        "first_early": {
+          "calls": 169,
+          "ranges": 631,
+          "bytes": 7041
+        },
+        "cyclic_early": {
+          "calls": 169,
+          "ranges": 631,
+          "bytes": 7041
+        }
+      },
+      "all": {
+        "runs": {
+          "calls": 148,
+          "ranges": 1221,
+          "bytes": 13540
+        },
+        "first": {
+          "calls": 148,
+          "ranges": 703,
+          "bytes": 7810
+        },
+        "cyclic": {
+          "calls": 148,
+          "ranges": 703,
+          "bytes": 7810
+        },
+        "runs_early": {
+          "calls": 132,
+          "ranges": 834,
+          "bytes": 9300
+        },
+        "first_early": {
+          "calls": 132,
+          "ranges": 631,
+          "bytes": 7004
+        },
+        "cyclic_early": {
+          "calls": 132,
+          "ranges": 631,
+          "bytes": 7004
+        }
+      }
+    }
+  }
+}

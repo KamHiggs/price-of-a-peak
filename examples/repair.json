@@ -1,0 +1,80 @@
+{
+  "sufficient": false,
+  "missing": [
+    2
+  ],
+  "extra": 1,
+  "bounds": [
+    {
+      "cost": 4,
+      "blocks": 1,
+      "depth": 1,
+      "witness": 2,
+      "calls": 1
+    }
+  ],
+  "patch": [
+    [
+      [
+        2,
+        3
+      ]
+    ]
+  ],
+  "witness": {
+    "units_per_input_unit": 2,
+    "cuts": [
+      0,
+      8,
+      8,
+      0
+    ],
+    "lifted_start": 2,
+    "worlds": [
+      {
+        "readings": [
+          1,
+          9,
+          9,
+          1
+        ],
+        "reports": [
+          [
+            10,
+            0
+          ],
+          [
+            18,
+            1
+          ]
+        ],
+        "adjusted": [
+          2,
+          0
+        ]
+      },
+      {
+        "readings": [
+          1,
+          9,
+          9,
+          2
+        ],
+        "reports": [
+          [
+            10,
+            0
+          ],
+          [
+            18,
+            1
+          ]
+        ],
+        "adjusted": [
+          3,
+          2
+        ]
+      }
+    ]
+  }
+}

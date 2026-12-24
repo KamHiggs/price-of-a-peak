@@ -1,0 +1,219 @@
+[
+  {
+    "capacity": 2,
+    "slots": 10,
+    "first": 4,
+    "cyclic": 3,
+    "ranges": 5
+  },
+  {
+    "capacity": 3,
+    "slots": 38,
+    "first": 6,
+    "cyclic": 4,
+    "ranges": 10
+  },
+  {
+    "capacity": 4,
+    "slots": 96,
+    "first": 8,
+    "cyclic": 5,
+    "ranges": 17
+  },
+  {
+    "capacity": 5,
+    "slots": 196,
+    "first": 10,
+    "cyclic": 6,
+    "ranges": 26
+  },
+  {
+    "capacity": 6,
+    "slots": 350,
+    "first": 12,
+    "cyclic": 7,
+    "ranges": 37
+  },
+  {
+    "capacity": 7,
+    "slots": 570,
+    "first": 14,
+    "cyclic": 8,
+    "ranges": 50
+  },
+  {
+    "capacity": 8,
+    "slots": 868,
+    "first": 16,
+    "cyclic": 9,
+    "ranges": 65
+  },
+  {
+    "capacity": 9,
+    "slots": 1256,
+    "first": 18,
+    "cyclic": 10,
+    "ranges": 82
+  },
+  {
+    "capacity": 10,
+    "slots": 1746,
+    "first": 20,
+    "cyclic": 11,
+    "ranges": 101
+  },
+  {
+    "capacity": 11,
+    "slots": 2350,
+    "first": 22,
+    "cyclic": 12,
+    "ranges": 122
+  },
+  {
+    "capacity": 12,
+    "slots": 3080,
+    "first": 24,
+    "cyclic": 13,
+    "ranges": 145
+  },
+  {
+    "capacity": 13,
+    "slots": 3948,
+    "first": 26,
+    "cyclic": 14,
+    "ranges": 170
+  },
+  {
+    "capacity": 14,
+    "slots": 4966,
+    "first": 28,
+    "cyclic": 15,
+    "ranges": 197
+  },
+  {
+    "capacity": 15,
+    "slots": 6146,
+    "first": 30,
+    "cyclic": 16,
+    "ranges": 226
+  },
+  {
+    "capacity": 16,
+    "slots": 7500,
+    "first": 32,
+    "cyclic": 17,
+    "ranges": 257
+  },
+  {
+    "capacity": 17,
+    "slots": 9040,
+    "first": 34,
+    "cyclic": 18,
+    "ranges": 290
+  },
+  {
+    "capacity": 18,
+    "slots": 10778,
+    "first": 36,
+    "cyclic": 19,
+    "ranges": 325
+  },
+  {
+    "capacity": 19,
+    "slots": 12726,
+    "first": 38,
+    "cyclic": 20,
+    "ranges": 362
+  },
+  {
+    "capacity": 20,
+    "slots": 14896,
+    "first": 40,
+    "cyclic": 21,
+    "ranges": 401
+  },
+  {
+    "capacity": 21,
+    "slots": 17300,
+    "first": 42,
+    "cyclic": 22,
+    "ranges": 442
+  },
+  {
+    "capacity": 22,
+    "slots": 19950,
+    "first": 44,
+    "cyclic": 23,
+    "ranges": 485
+  },
+  {
+    "capacity": 23,
+    "slots": 22858,
+    "first": 46,
+    "cyclic": 24,
+    "ranges": 530
+  },
+  {
+    "capacity": 24,
+    "slots": 26036,
+    "first": 48,
+    "cyclic": 25,
+    "ranges": 577
+  },
+  {
+    "capacity": 25,
+    "slots": 29496,
+    "first": 50,
+    "cyclic": 26,
+    "ranges": 626
+  },
+  {
+    "capacity": 26,
+    "slots": 33250,
+    "first": 52,
+    "cyclic": 27,
+    "ranges": 677
+  },
+  {
+    "capacity": 27,
+    "slots": 37310,
+    "first": 54,
+    "cyclic": 28,
+    "ranges": 730
+  },
+  {
+    "capacity": 28,
+    "slots": 41688,
+    "first": 56,
+    "cyclic": 29,
+    "ranges": 785
+  },
+  {
+    "capacity": 29,
+    "slots": 46396,
+    "first": 58,
+    "cyclic": 30,
+    "ranges": 842
+  },
+  {
+    "capacity": 30,
+    "slots": 51446,
+    "first": 60,
+    "cyclic": 31,
+    "ranges": 901
+  },
+  {
+    "capacity": 31,
+    "slots": 56850,
+    "first": 62,
+    "cyclic": 32,
+    "ranges": 962
+  },
+  {
+    "capacity": 32,
+    "slots": 62620,
+    "first": 64,
+    "cyclic": 33,
+    "ranges": 1025
+  }
+]

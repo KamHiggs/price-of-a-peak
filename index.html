@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>The Price of a Peak · Green Door · Higgs AI</title>
+<meta name="description" content="Try to find the first peak from just three meter reports. Change one assumption and watch the value of a follow-up disappear.">
+<style>
+:root{color-scheme:dark;--bg:#0e100f;--paper:#fff2d9;--muted:#c6c5b8;--brass:#f7cc83;--jade:#8be7c6;--line:#3a413b;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);background:radial-gradient(ellipse 750px 570px at 74% 9%,#16342b99,transparent),radial-gradient(ellipse 680px 490px at 0% 8%,#38261580,transparent),var(--bg);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1210px;margin:auto;padding:0 clamp(16px,5vw,56px)}
+nav,footer,.bar,.score,.choices,.labels,.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+nav,footer{padding:23px 0;border-bottom:1px solid var(--line)}
+.brand{font:25px Georgia,serif;letter-spacing:-1px;color:var(--brass)}
+.brand b{font:14px Georgia,serif;border:1px solid;padding:3px 2px 2px;vertical-align:3px;letter-spacing:0}
+.tag,.stamp,.mono,.labels{font:600 11px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--brass)}
+.tag{display:inline-flex;align-items:center;gap:12px}
+.tag svg{width:20px;height:25px;color:var(--jade)}
+.stamp{color:var(--jade)}
+a{color:var(--jade);text-decoration-thickness:1px;text-underline-offset:5px}
+a:hover{text-decoration-thickness:2px}
+.hero{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(28px,4vw,56px);align-items:center;padding:clamp(36px,5vw,72px) 0}
+h1,h2{font:400 clamp(54px,6.2vw,82px)/.99 Georgia,serif;letter-spacing:-.055em;margin:18px 0 24px;text-wrap:balance}
+h2{font-size:clamp(36px,4.1vw,53px);margin:14px 0 16px}
+em{color:var(--brass)}
+p{color:var(--muted);max-width:68ch;margin:10px 0 18px}
+.lede{font-size:clamp(17px,1.5vw,19px);max-width:44ch}
+strong{color:var(--paper);font-weight:600}
+button,.btn,select{line-height:1.3;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:16px;min-height:46px;padding:12px 19px;border:1px solid #776247;border-radius:8px;background:#25251f;color:var(--paper);text-decoration:none}
+.gold,.btn{color:#201508;border:1px solid #ffe4b1;background:linear-gradient(165deg,#ffe8b6,#f3c573 74%,#e3a449);box-shadow:inset 0 2px #fff5,0 3px #885c2a,0 6px 20px #0003}
+button:hover,.btn:hover{filter:brightness(1.12)}
+button:active,.btn:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--jade);outline-offset:4px}
+.actions{justify-content:start;gap:24px;margin:26px 0 4px}
+.panel{border-radius:20px;padding:clamp(17px,2.3vw,28px);background:linear-gradient(135deg,#1d2c26e6,#131916);border:1px solid #55665b;box-shadow:0 18px 48px #0003,inset 0 1px #ffffff12;min-width:0}
+.score{align-items:flex-end;padding:20px 0 4px}
+.score>div{flex:1;min-width:0}
+.score b{display:block;font:400 clamp(56px,6.2vw,82px)/1 Georgia,serif;letter-spacing:-.07em;font-variant-numeric:lining-nums;color:var(--brass)}
+.score>div+div b{color:var(--jade)}
+.score span,.note{font-size:14px;color:var(--muted)}
+.lights{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(3px,.4vw,5px);margin:16px 0 20px}
+.lights i{height:7px;border-radius:2px;background:#f6c47d}
+#two i{background:#8be7c6}
+.lights i.off,#two i.off{background:#344038}
+#two i.check{background:#fff6d9;box-shadow:0 0 10px #fff0ac;outline:1px solid #fff1af;outline-offset:1px}
+select{background:#101814;color:var(--paper);width:100%;padding:11px;font-weight:500;min-width:0}
+#meaning{margin:12px 0 0;line-height:1.5;min-height:3em;color:var(--jade)}
+section:not(.hero){border-top:1px solid var(--line);padding:44px 0}
+#play{scroll-margin-top:6px}
+.reports,.pairView{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:24px 0}
+.ticket{display:flex;flex-direction:column;padding:20px;border:1px solid #514632;border-radius:12px;background:linear-gradient(128deg,#2d261c,#191916)}
+.ticket b{font:28px Georgia,serif;letter-spacing:-.035em;margin:9px 0}
+.ticket button{margin-top:18px;border-color:#756240;background:#352b1d;color:var(--brass)}
+.ticket button[aria-pressed=true]{color:#131815;background:var(--jade);border-color:var(--jade)}
+.ticket button:hover{border-color:var(--brass)}
+.ticket span:last-of-type{color:var(--muted);font-size:15px}
+#result{border-left:3px solid var(--jade);padding:5px 0 5px 18px;max-width:70ch}
+#result b{color:var(--jade)}
+.pairView{grid-template-columns:1fr 1fr}
+.row{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;font:16px/1.5 var(--mono);text-align:center;margin:8px 0}
+.row span{color:var(--muted);background:#101611;border-radius:4px;padding:6px 0}
+.row .win{color:#071711;background:var(--jade);font-weight:bold}
+#histories p{margin:6px 0}
+summary{cursor:pointer;color:var(--jade);padding:13px 0}
+details{border-top:1px solid var(--line);padding:4px 0}
+code,pre{font:14px/1.6 var(--mono);color:var(--brass);white-space:pre-wrap;overflow-wrap:anywhere}
+pre{padding:18px;background:#080d0a;border-radius:10px;max-height:390px;overflow:auto}
+footer{border-top:1px solid var(--line);border-bottom:0;padding:24px 0 38px;color:var(--muted);font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:28px}.lede{max-width:56ch}.reports{gap:9px}.ticket{padding:14px}.ticket b{font-size:23px}.lights i{height:6px}.actions{gap:18px}.score{padding-top:12px}.score b{font-size:59px}}
+@media(max-width:660px){.reports,.pairView{grid-template-columns:1fr}.ticket{display:grid;grid-template-columns:1fr auto;gap:3px 5px;align-items:center}.ticket b{font-size:21px;margin:3px 0}.ticket button{grid-column:2;grid-row:1/4;margin:0;padding:10px}.ticket span:last-of-type{font-size:13px}.hero{padding:30px 0}h1{font-size:clamp(44px,11.7vw,63px);margin:12px 0 16px}.tag,.stamp{font-size:10px}.tag{gap:7px}nav{padding:16px 0}.wide{display:none}.score{gap:13px}.score span{font-size:13px}.lights{margin:12px 0}.actions{font-size:14px}.btn{padding:10px 14px}section:not(.hero){padding:32px 0}.panel{border-radius:14px}}
+@media(max-width:370px){.ticket{grid-template-columns:1fr}.ticket button{grid-row:auto;grid-column:auto;margin-top:6px}.score span{font-size:12px}.actions{gap:14px}.btn{font-size:14px}.mono{letter-spacing:.08em}}
+</style></head><body><main>
+<nav><span class="brand">Higgs <b>AI</b></span><span class="tag"><svg aria-hidden="true" viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 25V11a9 9 0 0 1 18 0v14M6 25V11a5 5 0 0 1 10 0v14M0 25h22"/><circle cx="13" cy="16" r="1"/></svg>Green Door <span class="wide">/</span> 02</span><span class="wide stamp">Interactive research</span></nav>
+<section class="hero">
+<div><span class="tag">The Price of a Peak</span>
+<h1>What’s <em>one</em><br><em>follow-up</em> worth?</h1>
+<p class="lede">A meter reports the busiest hour in any period you choose. After a change in demand, can you find the new peak <strong>and the first time it happened?</strong></p>
+<p class="lede">With 100 rolling windows and cuts from 0 to 99 in steps of one, one targeted follow-up can save <strong>49 reports</strong>. Change the precision and all 49 come back.</p>
+<div class="actions"><a class="btn" href="#play">Take the challenge &nbsp; ↓</a><a href="#method">Why it works</a></div></div>
+<div class="panel"><div class="bar"><span class="mono">Worst-case reports</span><span class="stamp">100 windows</span></div>
+<div class="score"><div><span>Fixed batch</span><b id="fixed">100</b><div class="lights" id="one" aria-hidden="true"></div></div><div><span>Follow-up allowed</span><b id="adaptive">51</b><div class="lights" id="two" aria-hidden="true"></div></div></div>
+<label class="note" for="setting">Change the rules</label>
+<select id="setting"><option value="when">Whole units · peak + first time</option><option value="value">Whole units · peak value only</option><option value="half">Half units · peak + first time</option></select>
+<p id="meaning" class="note" role="status"></p>
+</div>
+</section>
+<noscript>Enable JavaScript for the challenge. The fixed batch needs 100 reports. After 50 pair reports, one tie check suffices. The half-unit case needs 100 either way.</noscript>
+<section id="play"><div class="bar"><span class="tag">The six-window challenge</span><span class="stamp">Whole units · earliest wins</span></div>
+<h2>Which window would you <em>check?</em></h2>
+<p>Each hour spans two half-hour readings. Six overlapping hours start at positions 0 to 5. Cut their totals by 0, 1, 2, 3, 4 and 5 respectively. You already have three reports from before the cuts.</p>
+<p>Each pair now peaks at <strong>2</strong>. Which hour reached it first? Pick one extra report to tell two possible histories apart.</p>
+<div id="tickets" class="reports"></div>
+<div id="result" role="status">Choose a single window above. Both histories gave identical replies to all three original questions.</div>
+<div id="histories" class="pairView" hidden></div>
+<div class="actions"><button id="again" type="button" hidden>Start over</button><button id="json" type="button">Save challenge.json ↓</button><a href="#method">Read the argument</a></div>
+</section>
+<section id="method"><span class="tag">What the numbers mean</span><h2>The cost of <em>knowing when.</em></h2>
+<p>Pair neighboring windows. A later winner must lead by at least one whole unit. Its cut is exactly one larger. It can fall into a tie, but cannot lose. The meter’s reported sum minus its start index gives each pair’s adjusted peak.</p>
+<p>Ask only about the first window of the earliest best pair if the later one won. If its adjusted value matches, you have found a hidden tie. With half-unit readings, even the value can be wrong. A raw 2 beats 1.5, but after cuts of 1 and 0, the 1.5 wins.</p>
+<details><summary>Why can’t a clever fixed plan guarantee 99?</summary><p>Consider a flat adjusted peak that steps up by one starting at position i. Shift that step one window later. Only the sum at i changes. The raw sums strictly increase in both histories, so every report answers with its last eligible window. To see the change it must end at i. With 100 possible positions and 99 reports, at least one position is invisible.</p></details>
+<details><summary>Why can’t an adaptive plan guarantee 50?</summary><p>Start with all adjusted sums equal. Lower the first one, or raise just one odd-numbered sum by a unit. Each of those 51 changes alters the value or first time. Each report on the original history can detect at most one change. The proof constructs all of them from overlapping raw readings.</p></details>
+<details><summary>Does this save money on real meters?</summary><p>That remains open. The count assumes exact integers, an unchanged record, one original winner per report and window cuts increasing by exactly one. Two rounds may take longer. If the data owner can apply the cuts, ask for the final result directly.</p><p>In a separate study of 925 settings from two sites, the cyclic and first-fit methods tied on fixed report count in every setting. Those replays tested general schedules. They do not measure 49% customer savings.</p></details>
+<details><summary>Inspect the raw records and all four replies</summary><pre id="raw" tabindex="0"></pre></details>
+<p class="note">This browser computes a constructed example. The full verification kit checks the proofs in Lean 4.24.0 and replays the meter study separately.</p>
+<div class="actions"><a class="btn" href="lab.html">Explore the full lab →</a><a href="docs/grid.md">Mathematical proof</a><a href="docs/green-door.md">Verify offline</a></div>
+</section>
+<footer><span>Higgs AI · Kamden Higgs</span><span>Deterministic example · Runs offline</span></footer></main>
+<script>
+'use strict'
+const data={"schema":1,"length":2,"cuts":[0,0,1,1,2,2,3],"units":"exact integers","queries":[[0,2],[2,4],[4,6]],"contract":"One inclusive raw interval per call. Reply and goal are [max, earliest zero-based start].","extra_query":[0,1],"worlds":[{"slots":[1,1,2,2,3,3,4],"original":[2,3,4,5,6,7],"adjusted":[2,2,2,2,2,2],"replies":[[3,1],[5,3],[7,5]],"answer":[2,0],"extra":[2,0]},{"slots":[1,0,3,1,4,2,5],"original":[1,3,4,5,6,7],"adjusted":[1,2,2,2,2,2],"replies":[[3,1],[5,3],[7,5]],"answer":[2,1],"extra":[1,0]}],"replay":"python3 -IBS challenge.py"};
+const el=id=>document.getElementById(id)
+const modes={
+ when:[100,51,'50 paired reports plus one possible tie check, shown in white. One mark per report.'],
+ value:[50,50,'No timestamp required. The first batch already gives the peak value. A second round saves nothing.'],
+ half:[100,100,'A lead of half a unit can turn into a loss. Both plans need 100, even for the value alone.']
+}
+function compare(){
+ const [a,b,note]=modes[el('setting').value]
+ el('fixed').textContent=a
+ el('adaptive').textContent=b
+ for (const [id,n] of [['one',a],['two',b]]){
+  el(id).replaceChildren(...Array.from({length:100},(_,i)=>{
+   const cell=document.createElement('i')
+   cell.className=i>=n?'off':(i===50&&n===51?'check':'')
+   return cell
+  }))
+ }
+ el('meaning').textContent=note
+}
+el('setting').onchange=compare
+compare()
+const win=(x)=>x.slice(1).map((v,i)=>v+x[i])
+const highest=(arr,lo,end)=>{
+ const best=Math.max(...arr.slice(lo,end))
+ return [best,arr.indexOf(best,lo)]
+}
+const records=data.worlds.map(({slots})=>{
+ const original=win(slots),adjusted=win(slots.map((v,i)=>v-data.cuts[i]))
+ return {original,adjusted,answer:highest(adjusted,0,6),reports:data.queries.map(q=>highest(original,...q))}
+})
+function choose(i){
+ const [a,b]=records.map(r=>r.original[i])
+ const hit=a!==b
+ const target=el('result')
+ target.replaceChildren()
+ const msg=document.createElement('b')
+ msg.textContent=hit?'You found the hidden tie. ':'The ambiguity survives. '
+ target.append(msg, hit?'Window 0 originally read '+a+' in A and '+b+' in B. The same peak first appears at different times.':'Window '+i+' reads '+a+' in both histories. Try another question to settle which time came first.')
+ el('histories').hidden=!hit
+ el('again').hidden=false
+ document.querySelectorAll('.ticket button').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.start===i)))
+ if(hit) el('histories').replaceChildren(...records.map((r,k)=>{
+  const box=document.createElement('div')
+  box.className='panel'
+  box.innerHTML='<span class="stamp">History '+(k?'B':'A')+'</span><p>Original sums</p><div class="row">'+r.original.map(v=>'<span>'+v+'</span>').join('')+'</div><p>After cuts</p><div class="row">'+r.adjusted.map((v,j)=>'<span class="'+(j===r.answer[1]?'win':'')+'">'+v+'</span>').join('')+'</div><p><strong>Peak '+r.answer[0]+' · first at '+r.answer[1]+'</strong></p>'
+  return box
+ }))
+}
+const intro=el('result').textContent
+records[0].reports.forEach(([v,j],k)=>{
+ const card=document.createElement('div'),i=2*k
+ card.className='ticket'
+ card.innerHTML='<span class="mono">Starts '+i+' &amp; '+(i+1)+'</span><b>'+v+' at start '+j+'</b><span>After cuts · '+v+' − '+j+' = '+(v-j)+'</span>'
+ const btn=document.createElement('button')
+ btn.type='button'
+ btn.dataset.start=i
+ btn.textContent='Check '+i
+ btn.setAttribute('aria-label','Check window '+i)
+ btn.setAttribute('aria-pressed','false')
+ btn.onclick=()=>choose(i)
+ card.append(btn)
+ el('tickets').append(card)
+})
+el('again').onclick=()=>{
+ el('histories').hidden=true
+ el('result').textContent=intro
+ document.querySelectorAll('.ticket button').forEach(b=>b.setAttribute('aria-pressed','false'))
+ el('again').hidden=true
+ el('tickets').querySelector('button').focus()
+}
+el('raw').textContent=JSON.stringify(data,null,2)
+el('json').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([el('raw').textContent+'\n'],{type:'application/json'}))
+ a.download='challenge.json'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+</script></body></html>

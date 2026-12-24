@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>The Price of a Peak · Higgs AI</title>
+<style>
+:root{color-scheme:dark;--gold:#ffd58a;--mint:#91e4ce;--ink:#fff0d8;--muted:#d7c6ab;--line:#503a26}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 70% 550px at 80% 0,#33211400 35%,#100e0cee),linear-gradient(120deg,#100e0c,#402612 60%,#18130e);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:0 clamp(15px,4vw,44px)}
+nav,footer,.pair,.row,.choices{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav,footer{padding:24px 0}
+nav{border-bottom:1px solid var(--line)}
+nav,small,.label{font:bold 12px/1.4 system-ui,sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:.15em}
+a{color:var(--mint);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+section{padding:clamp(28px,5vw,56px) 0;border-bottom:1px solid var(--line)}
+h1,h2{font:normal clamp(38px,6vw,70px)/1.02 Georgia,serif;letter-spacing:-.04em;margin:16px 0}
+h2{font-size:clamp(30px,5vw,50px)}
+em{color:var(--gold)}
+p{max-width:72ch;color:var(--muted);margin:12px 0 22px}
+strong{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
+article{background:linear-gradient(145deg,#2c2016,#18130e);border-radius:18px;border:1px solid #624828;padding:clamp(14px,2.6vw,26px)}
+.pair b{color:var(--mint);font:normal 27px Georgia,serif}
+.row,.metric{font-variant-numeric:tabular-nums}
+.hist{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:134px;align-items:end;background:repeating-linear-gradient(0deg,#73593445 0px 1px,transparent 1px 26px);margin:12px 0}
+.bar{height:calc(var(--n) * 13px);border-radius:5px 5px 0 0;position:relative;background:linear-gradient(#ffd58a,#ae7338);text-align:center}
+.bar span{position:relative;top:-28px}
+.unknown,.new{background:repeating-linear-gradient(120deg,#1d433b 0px 5px,#4b9982 5px 7px)}
+.unknown{height:68px;mask-image:linear-gradient(#fff,#ffffff55)}
+.row{padding:6px 0;color:var(--muted);font-size:15px;border-bottom:1px solid #483222}
+.row:last-child{border:0}.row b{color:var(--ink)}.row:last-child b{color:var(--mint)}
+button,select{font:600 16px system-ui,sans-serif;min-height:46px;border-radius:24px;cursor:pointer;padding:10px 20px;color:var(--ink);background:#23190f;border:1px solid #80582b}
+button{color:#24170b;border:1px solid var(--gold);background:linear-gradient(145deg,#ffe2a4,#e6aa54);box-shadow:inset 0 1px 1px #fff9,0 4px 16px #0005}
+button:hover{filter:brightness(1.08)}:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+#meaning{border-left:3px solid var(--mint);padding-left:16px;margin:22px 0 0;max-width:80ch}
+label{display:grid;gap:6px;color:var(--muted);max-width:100%}select{width:100%;max-width:100%;min-width:0}
+.choices{justify-content:start;margin:26px 0}
+.track{height:11px;background:#3a2919;border-radius:3px;overflow:hidden;margin:7px 0 20px}
+.track i{display:block;height:100%;background:var(--gold)}
+.track:last-child i{background:var(--mint)}.metric strong{color:var(--gold)}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.big{display:block;font:normal clamp(42px,6vw,66px) Georgia,serif;color:var(--mint)}
+input{width:100%;accent-color:var(--gold);margin:16px 0}
+footer{font-size:14px;color:var(--muted);padding-bottom:48px}
+@media(max-width:690px){.grid{grid-template-columns:1fr}.hist{height:99px;background-size:100% 18px}.bar{height:calc(var(--n) * 9px)}.unknown{height:44px}.pair b{font-size:23px}.row{font-size:14px}.choices label{width:100%}nav{font-size:10px;letter-spacing:.1em}.metric{font-size:14px}.metric span{max-width:72%}}
+</style></head><body><main>
+<nav><span>Higgs AI &nbsp; / &nbsp; Research</span><a href="index.html">Back to the challenge</a></nav>
+<section id="grid"><small>01 &nbsp; / &nbsp; The value of a second round</small>
+<h1>What is <em>one follow-up</em><br>worth?</h1>
+<p>Imagine a meter that tells you the busiest hour and when it first happened. You plan to cut a little more from each successive hour. How many reports do you need to find the new peak and its earliest start?</p>
+<article>
+<div class="pair"><label for="n">Number of rolling windows</label><b id="nlabel">100</b></div>
+<input id="n" type="range" min="2" max="200" step="2" value="100">
+<div class="pair" style="margin-bottom:18px"><label for="precision">Original readings</label>
+<select id="precision" style="width:auto"><option value="whole">Exact whole units</option><option value="fine">Fine precision</option></select></div>
+<div class="counts"><div>Fixed batch<strong class="big" id="batchCount" style="color:var(--gold)"></strong></div><div>Follow-ups allowed<strong class="big" id="laterCount"></strong></div></div>
+<div id="saving" role="status" style="padding-top:18px"></div>
+</article>
+<p id="explain"></p>
+<p>The reductions start at zero and rise by exactly one unit per window. These are worst-case mathematical budgets for this schedule. <a href="docs/grid.md">See what forces both bounds.</a></p></section>
+<section><small>02 &nbsp; / &nbsp; A missing measurement</small>
+<h2>Same reports. <em>Same peak?</em></h2>
+<p>Two meters agree on the first two rolling hours. Each bar is half an hour. We plan to remove <strong>four units from each middle bar</strong>. Can we already tell which hour will be busiest?</p>
+<noscript>This offline exercise needs JavaScript. See the worked example in README.md.</noscript>
+<div class="grid" id="traces"></div>
+<button type="button" id="reveal" aria-controls="traces meaning" aria-expanded="false">Reveal the missing hour →</button>
+<p id="meaning" role="status"></p></section>
+<section id="offline"><small>03 &nbsp; / &nbsp; The offline decision</small>
+<h2>Can the agent <em>answer now?</em></h2>
+<p>New case. The meter is unreachable. Two saved reports say <strong>the middle hour won at 16</strong> and <strong>the last hour was 14</strong>. Both traces below fit. Keep cutting four units from each middle bar. Vary the cut to the first bar.</p>
+<article>
+<div class="pair"><label for="cut">First bar reduction</label><b id="unit"></b></div>
+<input id="cut" type="range" min="0" max="4" step="1" value="1">
+<div class="row"><span>A &nbsp; · &nbsp; 4, 8, 8, 6</span><b id="case0"></b></div>
+<div class="row"><span>B &nbsp; · &nbsp; 7, 8, 8, 6</span><b id="case1"></b></div>
+<div style="padding-top:18px" role="status"><strong id="verdict"></strong><div id="reason"></div></div>
+</article>
+<p>At a cut of one, even the right number can point to the wrong hour. At two, the tie rule alone closes the gap. This assumes both reports came from the same unchanged meter history.</p></section>
+<section><small>04 &nbsp; / &nbsp; Replayed meter histories</small>
+<h2>When is it safe to <em>stop asking?</em></h2>
+<p>The meter owner takes a list of time ranges and reports one original peak. Grouping ranges reduces calls. Asking for the original peak first can rule out whole groups once their best possible answer is too low.</p>
+<div class="choices">
+<label>Test set<select id="family"><option value="initial">148 retrospective plans</option><option value="targeted">37 peak-targeted plans</option></select></label>
+<label>Ranges per request<select id="cap"><option>1</option><option>2</option><option selected>4</option><option>8</option><option value="all">Unlimited</option></select></label></div>
+<article><div class="pair"><span class="label">Total reports</span><span id="changed"></span></div>
+<div id="chart"></div></article><p id="details" role="status"></p>
+<p>These are simulated changes on two German sites. We counted requests, including the first peak call. No utility charges were measured. If the owner can apply the changes directly, one answer per plan is enough.</p></section>
+<section><small>05 &nbsp; / &nbsp; Constructed stress test</small>
+<h2>When does the <em>tie break?</em></h2>
+<p>Give the planner many easy ranges, then a cluster that cannot share reports. First fit fills earlier reports to capacity. A cyclic schedule spreads the easy ranges out and leaves room for the cluster.</p>
+<article><label for="size">Stress family size and range limit &nbsp; <b id="value"></b></label>
+<input id="size" type="range" min="2" max="32" value="32">
+<div class="counts"><div>First fit<strong class="big" id="greedy"></strong></div><div>Cyclic<strong class="big" id="cycle"></strong></div></div>
+<div id="gap" role="status"></div></article>
+<p>Moving this slider changes both the schedule and the range limit. The reduction is specific to this constructed family. Both methods tied on all 925 meter replays.</p></section>
+<footer><a href="README.md">Research guide</a><a href="docs/proof.md">Proof outline</a><a href="data/README.md">OPSD / CoSSMic · CC BY 4.0</a><span>Runs offline</span></footer></main>
+<script>
+'use strict'
+const sample={"offline":{"inventory":[[[0,3]],[[2,3]]],"replies":[[16,1],[14,2]],"worlds":[[4,8,8,6],[7,8,8,6]],"settings":[{"cut":0,"adjusted":[[10,2],[11,0]],"answer":null,"patch":[[[0,1]]]},{"cut":1,"adjusted":[[10,2],[10,0]],"answer":null,"patch":[[[0,1]]]},{"cut":2,"adjusted":[[10,2],[10,2]],"answer":[10,2],"patch":[]},{"cut":3,"adjusted":[[10,2],[10,2]],"answer":[10,2],"patch":[]},{"cut":4,"adjusted":[[10,2],[10,2]],"answer":[10,2],"patch":[]}]},"pair":{"request":{"cuts":[0,4,4,0],"length":2,"capacity":2},"queries":[{"cost":4,"runs":[[0,1]]},{"cost":4,"runs":[[2,3]]},{"cost":8,"runs":[[1,2]]}],"worlds":[{"readings":[4,8,8,4],"answers":[[12,0],[12,2],[16,1]],"adjusted":[8,0]},{"readings":[4,8,8,6],"answers":[[12,0],[14,2],[16,1]],"adjusted":[10,2]}],"same_query_indices":[0,2],"decisive_query_index":1,"contract":"Zero-based inclusive raw ranges. Take union before forming windows. One [sum, earliest start] per query. All values in integer units."},"counts":{"initial":{"cases":148,"changed":16,"by_capacity":{"1":{"runs":{"calls":3996,"ranges":3996,"bytes":49278},"first":{"calls":2923,"ranges":2923,"bytes":35985},"cyclic":{"calls":2923,"ranges":2923,"bytes":35985},"runs_early":{"calls":247,"ranges":247,"bytes":2641},"first_early":{"calls":247,"ranges":247,"bytes":2641},"cyclic_early":{"calls":247,"ranges":247,"bytes":2641}},"2":{"runs":{"calls":2364,"ranges":3996,"bytes":47646},"first":{"calls":1883,"ranges":2923,"bytes":34945},"cyclic":{"calls":1883,"ranges":2923,"bytes":34945},"runs_early":{"calls":201,"ranges":247,"bytes":2595},"first_early":{"calls":201,"ranges":247,"bytes":2595},"cyclic_early":{"calls":201,"ranges":247,"bytes":2595}},"4":{"runs":{"calls":1624,"ranges":3996,"bytes":46906},"first":{"calls":1439,"ranges":2923,"bytes":34501},"cyclic":{"calls":1439,"ranges":2923,"bytes":34501},"runs_early":{"calls":185,"ranges":247,"bytes":2579},"first_early":{"calls":185,"ranges":247,"bytes":2579},"cyclic_early":{"calls":185,"ranges":247,"bytes":2579}},"8":{"runs":{"calls":1254,"ranges":3996,"bytes":46536},"first":{"calls":1217,"ranges":2923,"bytes":34279},"cyclic":{"calls":1217,"ranges":2923,"bytes":34279},"runs_early":{"calls":177,"ranges":247,"bytes":2571},"first_early":{"calls":177,"ranges":247,"bytes":2571},"cyclic_early":{"calls":177,"ranges":247,"bytes":2571}},"all":{"runs":{"calls":1032,"ranges":3996,"bytes":46314},"first":{"calls":1032,"ranges":2923,"bytes":34094},"cyclic":{"calls":1032,"ranges":2923,"bytes":34094},"runs_early":{"calls":169,"ranges":247,"bytes":2563},"first_early":{"calls":169,"ranges":247,"bytes":2563},"cyclic_early":{"calls":169,"ranges":247,"bytes":2563}}}},"targeted":{"cases":37,"changed":37,"by_capacity":{"1":{"runs":{"calls":1221,"ranges":1221,"bytes":14613},"first":{"calls":703,"ranges":703,"bytes":8365},"cyclic":{"calls":703,"ranges":703,"bytes":8365},"runs_early":{"calls":834,"ranges":834,"bytes":10002},"first_early":{"calls":631,"ranges":631,"bytes":7503},"cyclic_early":{"calls":631,"ranges":631,"bytes":7503}},"2":{"runs":{"calls":629,"ranges":1221,"bytes":14021},"first":{"calls":407,"ranges":703,"bytes":8069},"cyclic":{"calls":407,"ranges":703,"bytes":8069},"runs_early":{"calls":454,"ranges":834,"bytes":9622},"first_early":{"calls":367,"ranges":631,"bytes":7239},"cyclic_early":{"calls":367,"ranges":631,"bytes":7239}},"4":{"runs":{"calls":333,"ranges":1221,"bytes":13725},"first":{"calls":259,"ranges":703,"bytes":7921},"cyclic":{"calls":259,"ranges":703,"bytes":7921},"runs_early":{"calls":264,"ranges":834,"bytes":9432},"first_early":{"calls":235,"ranges":631,"bytes":7107},"cyclic_early":{"calls":235,"ranges":631,"bytes":7107}},"8":{"runs":{"calls":185,"ranges":1221,"bytes":13577},"first":{"calls":185,"ranges":703,"bytes":7847},"cyclic":{"calls":185,"ranges":703,"bytes":7847},"runs_early":{"calls":169,"ranges":834,"bytes":9337},"first_early":{"calls":169,"ranges":631,"bytes":7041},"cyclic_early":{"calls":169,"ranges":631,"bytes":7041}},"all":{"runs":{"calls":148,"ranges":1221,"bytes":13540},"first":{"calls":148,"ranges":703,"bytes":7810},"cyclic":{"calls":148,"ranges":703,"bytes":7810},"runs_early":{"calls":132,"ranges":834,"bytes":9300},"first_early":{"calls":132,"ranges":631,"bytes":7004},"cyclic_early":{"calls":132,"ranges":631,"bytes":7004}}}}},"stress":[{"capacity":2,"slots":10,"first":4,"cyclic":3,"ranges":5},{"capacity":3,"slots":38,"first":6,"cyclic":4,"ranges":10},{"capacity":4,"slots":96,"first":8,"cyclic":5,"ranges":17},{"capacity":5,"slots":196,"first":10,"cyclic":6,"ranges":26},{"capacity":6,"slots":350,"first":12,"cyclic":7,"ranges":37},{"capacity":7,"slots":570,"first":14,"cyclic":8,"ranges":50},{"capacity":8,"slots":868,"first":16,"cyclic":9,"ranges":65},{"capacity":9,"slots":1256,"first":18,"cyclic":10,"ranges":82},{"capacity":10,"slots":1746,"first":20,"cyclic":11,"ranges":101},{"capacity":11,"slots":2350,"first":22,"cyclic":12,"ranges":122},{"capacity":12,"slots":3080,"first":24,"cyclic":13,"ranges":145},{"capacity":13,"slots":3948,"first":26,"cyclic":14,"ranges":170},{"capacity":14,"slots":4966,"first":28,"cyclic":15,"ranges":197},{"capacity":15,"slots":6146,"first":30,"cyclic":16,"ranges":226},{"capacity":16,"slots":7500,"first":32,"cyclic":17,"ranges":257},{"capacity":17,"slots":9040,"first":34,"cyclic":18,"ranges":290},{"capacity":18,"slots":10778,"first":36,"cyclic":19,"ranges":325},{"capacity":19,"slots":12726,"first":38,"cyclic":20,"ranges":362},{"capacity":20,"slots":14896,"first":40,"cyclic":21,"ranges":401},{"capacity":21,"slots":17300,"first":42,"cyclic":22,"ranges":442},{"capacity":22,"slots":19950,"first":44,"cyclic":23,"ranges":485},{"capacity":23,"slots":22858,"first":46,"cyclic":24,"ranges":530},{"capacity":24,"slots":26036,"first":48,"cyclic":25,"ranges":577},{"capacity":25,"slots":29496,"first":50,"cyclic":26,"ranges":626},{"capacity":26,"slots":33250,"first":52,"cyclic":27,"ranges":677},{"capacity":27,"slots":37310,"first":54,"cyclic":28,"ranges":730},{"capacity":28,"slots":41688,"first":56,"cyclic":29,"ranges":785},{"capacity":29,"slots":46396,"first":58,"cyclic":30,"ranges":842},{"capacity":30,"slots":51446,"first":60,"cyclic":31,"ranges":901},{"capacity":31,"slots":56850,"first":62,"cyclic":32,"ranges":962},{"capacity":32,"slots":62620,"first":64,"cyclic":33,"ranges":1025}]};
+const $=id=>document.getElementById(id)
+function compareGrid(){
+ const n=Number($('n').value),whole=$('precision').value==='whole'
+ const cost=whole?n/2+1:n
+ $('nlabel').textContent=n
+ $('batchCount').textContent=n
+ $('laterCount').textContent=cost
+ $('saving').textContent=whole?(n-cost)+' fewer reports in the worst case. Ask about '+n/2+' pairs at once, then check the first member of the winning pair if needed.':'No guaranteed reduction. Both strategies can be forced to ask for every window.'
+ $('explain').textContent=whole?'If a later window wins, it must lead by at least one whole unit. Its reduction is one larger, so it still wins or ties. One final check can settle the timestamp. Change the precision to see why this matters.':'A lead of half a unit disappears after a one-unit cut. A winner at 2 can lose to a hidden 1.5. A rounded display cannot certify the whole-unit shortcut.'
+}
+$('n').oninput=compareGrid
+$('precision').onchange=compareGrid
+compareGrid()
+let visible=false
+function draw(){
+ $('traces').innerHTML=sample.pair.worlds.map(({readings},w)=>{
+ const totals=[0,1,2].map(i=>readings[i]+readings[i+1])
+ const d=sample.pair.request.cuts
+ const adjusted=totals.map((x,i)=>x-d[i]-d[i+1])
+ const high=Math.max(...adjusted)
+ const title=visible?'Peak '+high+' · '+['first','middle','last'][adjusted.indexOf(high)]+' hour':'Peak ?'
+ const bars=readings.map((v,i)=>'<div class="bar '+(i===3?(visible?'new':'unknown'):'')+'" style="--n:'+(i===3&&!visible?0:v)+'"><span>'+(i===3&&!visible?'?':v)+'</span></div>').join('')
+ const rows=totals.map((v,i)=>'<div class="row"><span>'+['First hour','Middle hour','Last hour'][i]+'</span><b>'+(i===2&&!visible?'? − 4 = ?':v+' − '+(v-adjusted[i])+' = '+adjusted[i])+'</b></div>').join('')
+ return '<article><div class="pair"><span class="label">Trace '+(w?'B':'A')+'</span><b>'+title+'</b></div><div class="hist">'+bars+'</div>'+rows+'</article>'
+ }).join('')
+ $('reveal').textContent=visible?'Hide the last hour ↺':'Reveal the missing hour →'
+ $('reveal').setAttribute('aria-expanded',String(visible))
+ $('meaning').textContent=visible?'Trace A ties at 8, so the first hour wins. Trace B ends at 10. Combining the first and last hours into one request also keeps the middle hour, whose original 16 hides both answers.':'Both original peaks are 16. The last bar is hidden. Even granting the other three readings for free leaves two possible answers.'
+}
+$('reveal').onclick=()=>{visible=!visible;draw()}
+const fmt=n=>n.toLocaleString('en-US')
+function compare(){
+ const set=sample.counts[$('family').value],v=set.by_capacity[$('cap').value]
+ $('changed').textContent=set.changed+' of '+set.cases+' peaks or IDs changed'
+ $('chart').innerHTML=['Constant runs','First fit on blocks','Cyclic on blocks','Peak first + early stop'].map((name,i)=>{
+ const k=['runs','first','cyclic','cyclic_early'][i],n=v[k].calls
+ return '<div class="pair metric"><span>'+name+'</span><strong data-k="'+k+'">'+fmt(n)+'</strong></div><div class="track"><i style="width:'+100*n/v.runs.calls+'%"></i></div>'
+ }).join('')
+ $('details').textContent='First fit and cyclic tie. Both drop to '+fmt(v.cyclic_early.calls)+' reports with early stopping. Cyclic sends '+fmt(v.cyclic_early.ranges)+' range pairs instead of '+fmt(v.cyclic.ranges)+'. The tradeoff is waiting for earlier replies.'
+}
+function decide(){
+ const r=sample.offline.settings[+$('cut').value]
+ $('unit').textContent=r.cut+' of 4'
+ r.adjusted.forEach(([value,j],i)=>$('case'+i).textContent=value+' · '+['first','middle','last'][j]+' hour')
+ $('verdict').textContent=r.answer?'Answer offline · 10 in the last hour':'Request one report · the first hour'
+ $('verdict').style.color=r.answer?'var(--mint)':'var(--gold)'
+ $('reason').textContent=r.answer?'The first hour originally fell strictly below 16. A tie would have made it the earliest winner. Subtracting '+(4+r.cut)+' leaves it below '+(12-r.cut)+'. The other hours are 8 and 10.':r.cut?'Both peaks are 10, but the earliest winners differ. We need the first hour to settle which wins.':'Even the peak values disagree. Choosing either would be guessing.'
+}
+$('cut').oninput=decide
+decide()
+
+function stress(){
+ const r=sample.stress[+$('size').value-2]
+ $('value').textContent=r.capacity
+ $('greedy').textContent=r.first
+ $('cycle').textContent=r.cyclic
+ $('gap').textContent=(r.first-r.cyclic)+' fewer reports ('+(100-100*r.cyclic/r.first).toFixed(1)+'%). Both request '+fmt(r.ranges)+' range pairs.'
+}
+$('size').oninput=stress
+$('cap').onchange=$('family').onchange=compare
+draw();compare();stress()
+</script></body></html>
