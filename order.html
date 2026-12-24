@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>The Price of a Peak · Try the lower bound</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#122d3a;--sea:#07665d;--cream:#faf8f1;--accent:#e9bd70;--sub:#4a6268}
+body{margin:0;background:var(--cream);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+main,header>div,footer{max-width:1080px;margin:auto;padding:0 clamp(18px,5vw,58px)}
+header{background:var(--ink);color:white;padding:35px 0 46px}
+a{color:var(--sea);text-underline-offset:4px}
+.top,.group,.flex{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.top{justify-content:space-between;border-bottom:1px solid #42616b;padding-bottom:17px}
+.kicker,.top{font:bold 12px/1.45 ui-monospace,monospace;letter-spacing:1.35px;text-transform:uppercase}
+.top em{color:var(--accent);font-style:normal}
+h1,h2,h3{font:normal 42px/1.08 Georgia,serif;margin:14px 0;letter-spacing:-.03em}
+h1{font-size:clamp(40px,7vw,77px);margin-top:32px}
+h2{font-size:clamp(30px,4vw,43px)}
+h3{font-size:27px}
+header p{max-width:700px;font-size:clamp(17px,2.1vw,21px);color:#cfe3e6;margin:12px 0 26px}
+header a,button{display:inline-flex;align-items:center;justify-content:center;border-radius:30px;border:1px solid #a2b6b4;background:transparent;min-height:45px;padding:9px 16px;color:var(--ink);font:600 14px/1.4 inherit;cursor:pointer;text-decoration:none}
+button{font:600 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header a{color:white;font-size:15px;font-weight:bold;border-color:#77969a}
+header a:first-child{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+a:hover,button:hover{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed=true]{background:var(--sea);color:white;border-color:var(--sea)}
+section{padding:33px 0;border-bottom:1px solid #c7d1c9}
+.kicker{color:var(--sea)}
+p{margin:10px 0 16px;max-width:80ch}
+.group{gap:8px;margin:22px 0 10px}
+#desc{color:var(--sub);font-size:15px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+table{width:100%;border-collapse:collapse;font-size:16px;background:white;border:1px solid #cdd7d3}
+th,td{text-align:right;line-height:1.25;border-bottom:1px solid #d9dfda;padding:14px 12px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:500;width:65%}
+thead td,thead th{background:#e5eee8;color:#325449;font-size:14px;font-weight:600}
+tbody td{font:bold 22px Georgia,serif;color:var(--sea)}
+.info{padding:20px;background:#f1ebdb;border-top:4px solid #b46f2d}
+.info p{font-size:16px;margin-bottom:0}
+.info h3{margin:0 0 10px}
+.footer,footer{font-size:14px;color:var(--sub);padding-top:18px;padding-bottom:40px}
+ol{padding-left:1.4em} li{margin:10px 0}
+small{display:block;margin-top:12px;color:var(--sub);font-size:14px}
+@media(max-width:710px){.grid{grid-template-columns:1fr;gap:15px}th,td{padding:12px 8px}body,table{font-size:16px}.top{gap:9px}header{padding:25px 0}header a{font-size:14px}tbody td{font-size:19px}.group{gap:6px}button{font-size:13px;padding:8px 12px}thead td,thead th{font-size:13px}}
+@media print{header{background:#fff;color:var(--ink)}header p,header a{color:var(--ink)}.group{display:none}section{break-inside:avoid}a{text-decoration:none}}
+fieldset{border:none;padding:0;margin:16px 0}legend{font-size:15px;color:var(--sub);padding:0 0 8px}
+#windows{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(4px,1vw,12px);max-width:710px}
+#windows label{display:grid;gap:3px;justify-items:center;padding:9px 2px;border:1px solid #819996;border-radius:12px;background:white;cursor:pointer}
+#windows label:has(input:checked){border-color:var(--sea);background:#deefeb}
+#windows input{accent-color:var(--sea);width:18px;height:18px}
+#windows span{color:var(--sub);font-size:14px}
+#windows b{font: bold 28px Georgia,serif}
+.ops{margin-bottom:22px}#ask{background:var(--sea);color:white}#ask:disabled{opacity:.45}
+#queries{max-height:210px;overflow:auto;font-size:15px}
+</style>
+<header><div><div class=top><span>Higgs AI &nbsp;/&nbsp; Kamden Higgs</span><em>Research preprint &nbsp;·&nbsp; 24 Dec 2026</em></div>
+<h1>The Price of a Peak</h1>
+<p>The same 100 window prices. Both orders take 50 reports to find the peak. Ask when it first happened and the order matters. With follow-ups, one order needs 51 reports. The other needs all 100 in the worst case.</p>
+<div class=flex><a href="https://doi.org/10.5281/zenodo.25612864" target="_blank" rel="noopener">Read the preprint ↗</a><a href="https://github.com/KamHiggs/price-of-a-peak/tree/paper-v1" target="_blank" rel="noopener">Check the proofs ↗</a></div>
+</div></header>
+<main>
+<section id="test">
+<div class=kicker>01 &nbsp; / &nbsp; Test the lower bound yourself</div>
+<h2>Can you beat six reports?</h2>
+<p>Subtract the price under each index from its original total. Select any windows, even ones far apart. Ask for the original peak among them. Try to find the adjusted peak and its first time in fewer than six requests. This example answers from one fixed history. Each returned winner rules out one possible hidden change at most.</p>
+<fieldset><legend>Pick windows by their index above the price</legend><div id="windows"></div></fieldset>
+<div class="flex ops"><button type=button id=ask>Request report &nbsp;→</button><button type=button id=reset>Start over</button></div>
+<div class=grid>
+<div><h3 id=num>0 requests</h3><ol id=queries></ol></div>
+<div class=info role=status aria-live=polite><h3 id=left></h3><p id=ex></p></div>
+</div>
+<small>The example uses window prices 8, 4, 0, 1, 5, 9 and adjusted values in {1, 2, 3}. It tests the hard family from Theorem 5. There are no external calls. Repeated winners still count as requests.</small>
+</section>
+
+<section>
+<div class=kicker>02 &nbsp; / &nbsp; Compare schedules</div>
+<h2>What does one answer buy you?</h2>
+<p>You can ask a service for the original peak in any period. You want the peak after known deductions. Change the schedule to see how many reports an exact answer requires in the worst case.</p>
+<div class=group id=choices aria-label="Deduction schedule" role=group>
+<button data-i=5 aria-pressed=true>Sorted pairs</button><button data-i=6 aria-pressed=false>Nested pairs</button><button data-i=0 aria-pressed=false>Whole units</button><button data-i=1 aria-pressed=false>Half units</button><button data-i=2 aria-pressed=false>Gap last</button><button data-i=3 aria-pressed=false>Gap first</button><button data-i=4 aria-pressed=false>Repeated levels</button>
+</div>
+<div aria-live=polite>
+<p id=desc></p>
+<div class=grid>
+<table aria-label="Worst-case reports"><thead><tr><th scope=col>Required answer</th><td>Fixed</td><td>Adaptive</td></tr></thead><tbody id=counts></tbody></table>
+<aside class=info><h3 id=take></h3><p id=why></p></aside></div>
+</div>
+<small>Fixed means asking everything at once. Adaptive means the next request may depend on the replies. Reports include the earliest raw winner unless specified. The two-value row, when shown, assumes two known consecutive adjusted values starting at 1 or higher. The pair comparisons above it allow any nonnegative integers or three possible consecutive values starting at 1 or higher. The calculator counts interval reports. Counts come from the paper’s formulas.</small>
+<noscript>Open pages 1–3 and 6 of the manuscript for the static tables.</noscript>
+</section>
+</main><footer><p>Exact worst-case query counts under the stated assumptions. No measured financial savings. AI-assisted preprint, v1.</p><p>© 2026 Higgs AI LLC · Text CC BY 4.0 · Code MIT</p></footer>
+<script>
+const prices=[8,4,0,1,5,9],raw=[9,5,1,3,7,11],seen=new Set()
+const $=id=>document.getElementById(id), inputs=[]
+for(let i=0;i<6;i++){
+ const l=document.createElement('label')
+ l.innerHTML='<input type=checkbox checked aria-label="Window '+i+', price '+prices[i]+'"><span>'+i+'</span><b>'+prices[i]+'</b>'
+ $('windows').append(l); inputs.push(l.firstChild)
+ l.firstChild.onchange=()=>{$('ask').disabled=!inputs.some(x=>x.checked)}
+}
+function update(){
+ const n=$('queries').children.length
+ $('num').textContent=n+' request'+(n===1?'':'s')
+ const miss=prices.findIndex((_,i)=>!seen.has(i))
+ const a=raw.map((v,i)=>v-prices[i]),b=a.map((v,i)=>v+(i===miss?1:0))
+ const explain=v=>'peak '+Math.max(...v)+' at window '+v.indexOf(Math.max(...v))
+ $('left').textContent=miss<0?'Every window has won.':n?'Same reports. Different answer.':'Six changes are possible.'
+ $('ex').textContent=miss<0?'You now know every original total. The adjusted result is '+explain(a)+'. Each report had only one winner.':!n?'Begin with all six selected. Then remove the winner or try any other group. Each time, compare two possible answers that still fit.':'Adjusted totals ['+a.join(', ')+'] give '+explain(a)+'. Raise just window '+miss+' by one and you get ['+b.join(', ')+'] with '+explain(b)+'. That window never won. Both histories fit every report so far.'
+}
+$('ask').onclick=()=>{
+ const q=prices.map((_,i)=>i).filter(i=>inputs[i].checked)
+ if(!q.length)return
+ const w=q.reduce((l,r)=>raw[l]>=raw[r]?l:r)
+ const li=document.createElement('li')
+ li.textContent='['+q.join(', ')+'] → '+raw[w]+' at '+w+(seen.has(w)?' (repeat winner)':'')
+ seen.add(w);$('queries').append(li);update()
+}
+$('reset').onclick=()=>{
+ seen.clear();inputs.forEach(x=>x.checked=true);$('ask').disabled=false;$('queries').replaceChildren(); update()
+}
+update()
+
+const ramp=Array.from({length:100},(_,i)=>i)
+const multiples=Array.from({length:50},(_,i)=>4*i)
+const choices=[
+ [ramp,'100 starts. Each window loses one more unit than the previous window.','One follow-up can settle the time.','Pair the 100 starts. An extra report can resolve which start first achieved the winning value. If the service omits the index or reports the latest winner, even the value alone needs all 100 reports.'],
+ [ramp.map(x=>2*x),'Same physical deductions on a finer grid. Each gap is now two half-units.','Precision erases this advantage.','A raw lead of half a unit can disappear under a one-unit deduction. None of the starts can safely be paired in the worst case.'],
+ [[0,1,3],'Three deductions of 0, 1 and 3. The last level stands alone.','Knowing the ceiling saves a report.','With two possible adjusted values, hold back the final singleton. If the first pair reaches the ceiling, the later start cannot win earlier. Otherwise use the remaining report on the singleton.'],
+ [[0,2,3],'Three deductions of 0, 2 and 3. Same two gaps as “Gap last”, in reverse order.','The order of the gaps matters.','Here the last run has even length. Even with a known two-value band, the last level can be high while a hidden change at either earlier level makes it the first winner.'],
+ [[0,0,1,2,4,4,5,6,7,10],'Ten starts with deductions 0, 0, 1, 2, 4, 4, 5, 6, 7 and 10.','Repeated levels share a report.','There are eight distinct levels. Runs of three, four and one level need two, two and one value reports. The first time can require one extra check. See Figure 2.'],
+ [multiples.flatMap(x=>[x,x+1]),'100 window prices in ascending pairs, beginning 0, 1, 4, 5 and ending 196, 197.','One follow-up settles the time.','Each pair uses one report. Find the earliest pair with the highest adjusted value. Only that pair can need a second look. Switch to nested pairs to change just the order of the window prices.'],
+ [multiples.slice().reverse().concat(multiples.map(x=>x+1)),'The same 100 window prices. First 196, 192, …, 0. Then 1, 5, …, 197.','All 100 can be necessary.','The peak alone still costs 50. A hidden earlier tie can now occur in any of 50 pairs. Theorem 5 shows why even the best adaptive strategy can be forced to see every winner. The monotone two-value formula does not apply.']
+]
+function show(i){
+ const [charges,desc,take,why]=choices[i], levels=[...new Set(charges)], runs=[]
+ levels.forEach((x,j)=>{if(!j||x-levels[j-1]>1)runs.push(1);else runs[runs.length-1]++})
+ let k=levels.length,q=runs.reduce((a,b)=>a+Math.ceil(b/2),0)
+ let rows=[['Peak value',q,q],['Peak and first start',k,Math.min(k,q+1)],['Value, index omitted',k,k],['Value, latest index',k,k],['Peak and first start, two possible values',k,q+(runs[runs.length-1]%2===0)]]
+ if(i===6)rows=[['Peak value',50,50],['Peak and first start',100,100],['Value, index omitted',100,100],['Value, latest index',100,100]]
+ document.querySelector('#counts').innerHTML=rows.map(([l,x,y])=>'<tr><th scope=row>'+l+'</th><td>'+x+'</td><td>'+y+'</td></tr>').join('')
+ for(let [id,t] of Object.entries({desc,take,why}))document.getElementById(id).textContent=t
+ document.querySelectorAll('#choices button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)))
+}
+document.querySelectorAll('#choices button').forEach(b=>b.onclick=()=>show(+b.dataset.i))
+show(5)
+</script></html>

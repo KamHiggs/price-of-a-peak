@@ -1,0 +1,360 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\definecolor{ink}{HTML}{142D40}
+\definecolor{sea}{HTML}{08655D}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdfauthor={Kamden Higgs},pdftitle={The Price of a Peak: Exact Query Costs for Repriced Range Maxima}}
+\pagestyle{myheadings}
+\markright{\small\sffamily\color{ink}THE PRICE OF A PEAK\hfill\color{sea}K. HIGGS\quad}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newcommand{\topic}[1]{\par\medskip\textbf{\color{ink}#1.}\enspace}
+\newcommand{\sect}[1]{\refstepcounter{section}\noindent{\Large\bfseries\color{ink}\thesection\quad #1}\par\smallskip}
+\newcommand{\checkref}[1]{\texttt{\small #1}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\vv}{\mathcal{V}}
+\newcommand{\cc}{\mathcal{C}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\begin{document}
+\thispagestyle{plain}
+{\color{sea}\sffamily\small\bfseries ALGORITHMS \quad / \quad QUERY COMPLEXITY}\par
+\vspace{5pt}
+{\color{ink}\Huge\bfseries The Price of a Peak}\par
+{\color{ink}\Large Exact Query Costs for Repriced Range Maxima}\par
+\vspace{5pt}
+{\large Kamden Higgs}\quad Higgs AI LLC\hfill
+\href{https://orcid.org/0009-0008-4644-6274}{\small ORCID 0009-0008-4644-6274}\par
+\smallskip\hrule\medskip
+{\small
+\textbf{Abstract.}
+A range report gives the maximum original integer rolling sum and its earliest start. We seek the peak after subtracting a known integer price from each window, with or without its first start. In the unrestricted integer model, two orders of the same multiset of $2m$ window prices both require $m$ reports for the value and $2m$ fixed reports for the pair. Yet the optimal adaptive cost of the pair is $m+1$ in one order and $2m$ in the other, even with arbitrary subset queries. We characterize the exact deterministic value cost and fixed pair cost for any order by two covers. For intervals, a linear scan produces optimal plans and matching lower certificates. For queries closed under nonempty prefix truncation, the fixed pair cost is at most twice the value cost, sharply. The general adaptive pair cost remains unresolved here. For nondecreasing prices with interval or all-subset queries, split the $k$ distinct levels at gaps greater than one and let $q$ sum the rounded-up half-lengths of the resulting runs. The adaptive pair cost is then $\min(k,q+1)$. We assume nonnegative integral residual readings. Overlap of any length is allowed. On a unit ramp, permitting half units removes the adaptive gain. On the integer grid, three allowed adjusted sums $H,H+1,H+2$ suffice for known integral $H\ge1$. With only $H,H+1$, the monotone adaptive cost is $q$ plus one exactly when the last run is even, and $q$ otherwise. Lean verifies the harder order's adaptive lower bound on window totals. Realizability and the band results are proved on paper.\par}
+\medskip
+\sect{How much is the first timestamp worth?}
+A service holds the readings. You can ask for the largest rolling total over any period and when it first occurred. You know how much to subtract at each time. The service cannot run that calculation for you. How many original reports do you need to recover the adjusted peak and its first timestamp?
+
+Consider six windows. Each bracket below marks one query. Both plans find the peak value in three reports. Of these two orders only the sorted one guarantees that a fourth suffices for the time. We allow all nonnegative integer residuals here.
+\begin{center}
+\includegraphics[width=.96\linewidth]{order.pdf}
+\end{center}
+{\small\textbf{Figure 1.} Window prices in time order. The counts below the brackets allow adaptation. With a fixed batch both orders require six reports for the pair. Section~\ref{s:nest} proves the gap.\par}
+\topic{What changes}
+In sorted order, a tie for the adjusted peak can be resolved inside the first winning group. In nested order, an unreported earlier tie can hide inside \emph{any} bracket. For these orders at 100 windows the two exact worst-case budgets are 51 and 100. This is a separation in reports under the stated interface. It is not an estimate of money or time saved.
+
+\newpage
+\sect{Problem and main results}
+Fix $n,L\ge 1$. The hidden nonnegative integer readings $x_t$ and known nonnegative integer deductions $d_t$ occupy slots $0,\ldots,n+L-2$. We require $x_t\ge d_t$. For each start $i\in\{0,\ldots,n-1\}$ write
+\[
+  s_i=\sum_{t=i}^{i+L-1}x_t,\qquad c_i=\sum_{t=i}^{i+L-1}d_t,\qquad y_i=s_i-c_i.
+\]
+We call $c_i$ the price of start $i$. Prices may be in any order. The targets are the value $V=\max_i y_i$ and the pair $(V,J)$ where $J=\min\{i:y_i=V\}$.
+
+An interval report on raw slots $[a,b+L-1]$ selects starts $Q=[a,b]$. More generally let $\mathcal Q$ be a known family of nonempty subsets of starts containing every singleton. The answer to $Q\in\mathcal Q$ is $(s_j,j)$, with $j$ the first maximizer of $s$ in $Q$. There is no access to $x$ before querying, no auxiliary history and no change to the input. Every report costs one unit. Local computation is free.
+
+A fixed batch commits to all queries before seeing replies. An adaptive strategy chooses the next query or stops as a function of the replies. Costs are deterministic exact worst-case report counts unless specified otherwise. Write $F$ and $A$ for the fixed and adaptive costs of the pair. We show that both costs for the value coincide and denote their common value by $E$.
+
+\topic{Input classes}
+The default allows all $x\ge d$ as above. We also consider a known ternary band $y_i\in\{H,H+1,H+2\}$ and a binary band $y_i\in\{H,H+1\}$ for a known integer $H\ge1$. Individual inputs may use fewer values.
+\begin{thm}\label{t:main}
+For intervals, let $B$ be the number of price blocks and $P$ the sum of the rounded-up half-lengths of their paths, defined in Section~\ref{s:stack}. In every input class,
+\[
+             E=P\ \le A\le F=B\le 2P .
+\]
+For nondecreasing prices, let $k$ count distinct prices. Split the increasing list of those prices at gaps greater than one. For the resulting run lengths $r_1,\ldots,r_b$, set $q=\sum_{\ell=1}^b\ceil{r_\ell/2}$. The following rows hold for intervals and even for all subsets.
+\begin{center}
+\upshape\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Nondecreasing prices & Value $E$ & Fixed pair $F$ & Adaptive pair $A$\\
+\midrule
+Unrestricted or ternary & $q$ & $k$ & $\min(k,q+1)$\\
+Binary & $q$ & $k$ & $q+\ind\{r_b\text{ even}\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two rounds with at most one follow-up attain these monotone bounds. For arbitrary order the ratio $A/E$ can reach two even in the ternary band.
+\end{thm}
+For example, prices $(0,1,3)$ and $(0,2,3)$ both have $k=3$ and $q=2$. Their binary adaptive costs are two and three. Theorem~\ref{t:order} treats two specific orders. We leave the exact $A$ for general order unresolved.
+
+\newpage
+\sect{When rolling windows can realize a hard input}
+The oracle depends only on window totals. Lower bounds still have to produce slot readings consistent with overlapping windows. The next test separates those tasks.
+
+\begin{lem}\label{l:lift}
+Let $w$ be a nonnegative integer vector of length $n$. For each residue $r$ modulo $L$, form the list of differences $w_{i+1}-w_i$ for $0\le i<n-1$ with $i\equiv r\pmod L$, in time order. Let $b_r$ be the negative of the smallest prefix sum of this list, including the empty prefix. Then $w$ is the vector of length-$L$ rolling sums of nonnegative integer slots exactly when
+\[
+                            w_0\ \ge\ \sum_{r=0}^{L-1} b_r .
+\]
+In particular, $w_0\ge\sum_{i=0}^{n-2}\max(0,w_i-w_{i+1})$ suffices.
+\end{lem}
+\begin{proof}
+For residual slots $z$ the sliding identity forces
+\[
+                        z_{i+L}=z_i+w_{i+1}-w_i .
+\]
+Each subsequent slot in residue $r$ equals $z_r$ plus one of the prefix sums. Hence the first $L$ entries must satisfy $z_r\ge b_r$ and sum to $w_0$. Conversely, initialize them to $b_r$, add any surplus to slot zero and use the recurrence. All entries stay nonnegative and the rolling sums agree by induction. Each $b_r$ is at most the sum of the magnitudes of the negative steps in its own list.
+\end{proof}
+
+\topic{One unit suffices}
+Every hard adjusted vector used for our lower bounds has the form $w_i=H+u_i$ with $u_i\ge0$ and total downward variation at most one. Put $x=d+z$ using the lemma. This works for the given $d$ at any $L$, including $L>n$. In the unrestricted class choose $H=1$. The same lemma applied to $c$ tests a proposed price schedule. Nondecreasing prices always pass. Any order can be realized after adding a sufficiently large common constant to all prices, which shifts all raw reports by that constant for fixed residuals.
+
+\topic{A boundary case}
+Take $L=2$, $d=(0,0,2,2)$, prices $(0,2,4)$ and the binary band with $H=0$. The only impossible binary vector is $(0,1,0)$. Zero endpoints force all four residual slots to vanish. Consequently $V=\max(y_0,y_2)$ and two singleton reports suffice. One cannot suffice since the raw winner is always the last selected start, and on the flat zero input either endpoint can rise alone. At $H=1$ the value cost is three. Thus the binary formula cannot be extended uniformly to zero. The fixed pair argument below uses only nondecreasing steps and needs no positive buffer.
+
+\newpage
+\sect{Two covers for arbitrary prices}\label{s:cover}
+For a query $Q$ let $a=\max_{i\in Q}c_i$ and $f=\min\{i\in Q:c_i=a\}$. Define
+\[
+  D(Q)=\{i\in Q:c_i=a\},\quad
+  C(Q)=D(Q)\cup\{i\in Q:c_i=a-1,\ i<f\}.
+\]
+Write $\tau(C)$ for the fewest queries whose $C$ sets cover all starts, and likewise for $D$. Neither set depends on the hidden readings.
+\begin{thm}\label{t:cover}
+For every query family as in Section 2 and all three input classes,
+\[
+             E=\tau(C)\ \le A\le F=\tau(D).
+\]
+If truncating any query to its starts strictly before a cutoff leaves an allowed query whenever nonempty, then $F\le 2E$.
+\end{thm}
+\begin{proof}
+\emph{Value upper bound.} For each report $(s_j,j)$ retain $s_j-c_j$. It dominates $y_i$ for every $i\in C(Q)$. This is immediate if $c_j\le c_i$. Otherwise $c_j=c_i+1$ and $j>i$. Winning against the earlier start requires $s_j\ge s_i+1$. The largest retained value over a cover is therefore $V$.
+
+\emph{Value lower bound.} Start with $y_i=H$ everywhere and consider raising just one $i$ by one. The report changes exactly for queries with $i\in C(Q)$. A top price gains a strict lead. One unit below, the raise must win the time tie with $f$. Further below it cannot matter. Missing $i$ along the baseline execution leaves every answer identical on a different optimum. This forces a cover even with adaptation.
+
+\emph{Fixed pair upper bound.} In a $D$ cover some query contains $J$ at top price. It wins that query since every other member has weakly smaller net value and price, and earlier members have strictly smaller net value. Choose the earliest reported index among the largest retained values.
+
+\emph{Fixed pair lower bound.} For each $i$ take $y_t=H+\ind\{t\ge i\}$ versus $H+\ind\{t>i\}$. The answers differ in $J$ or, for the final start, in $V$. A query omitting $i$ is blind. A selected higher price before $i$ at least ties and beats it by time. A higher price after $i$ wins strictly. Thus each $i$ needs some query with $i\in D(Q)$. These pairs depend on $i$, so this argument applies to a fixed batch.
+
+\emph{Splitting.} A $C$ set is covered by $D(Q)$ and, if needed, $D$ of the prefix of $Q$ before $f$. When the extra part is present, the prefix has top price $a-1$.
+\end{proof}
+All inputs used above are feasible by Lemma~\ref{l:lift}. The middle inequalities follow by forgetting time or by running the batch without adapting.
+
+\topic{Why the query family matters}
+For $n\ge3$, allow only the full set and singletons. Take prices $(0,\ldots,0,1)$. The full set covers every start under $C$, giving $E=1$. Yet $A=F=n$, even in the binary band. Set the last adjusted value to $H+1$ and all others to $H$. Raising any earlier entry by one moves the first winner while leaving the full report unchanged. Each earlier singleton must be asked on this path. Lowering the last entry changes $V$, forcing one more query containing it. This family omits the prefix before the last start. Without the closure condition even the ratio $A/E$ can reach $n$.
+
+\newpage
+\sect{Optimal interval queries in linear time}\label{s:stack}
+A \emph{block} of price $v$ consists of all occurrences of $v$ inside a maximal interval of prices at most $v$ that contains $v$. Call this interval its span. Thus two equal prices belong to one block exactly when no higher price separates them. Mark the first occurrence in each block as its representative.
+
+Link each block down to the block of price $v-1$ in its span \emph{before} its representative, if present. The prefix contains no $v$, so these occurrences form a single block. Each child can have at most one parent since it lies in only one component of prices at most $v$. Links strictly decrease price. Thus the $B$ blocks form disjoint paths, including isolated vertices.
+
+\begin{thm}\label{t:stack}
+For intervals, if the path sizes are $t_1,\ldots,t_h$, then
+\[
+         E=P=\sum_{j=1}^h\ceil{t_j/2},\qquad F=B=\sum_{j=1}^h t_j.
+\]
+Optimal batches for these two costs and equally large sets of representatives certifying their necessity can be computed in linear time and space from $c$.
+\end{thm}
+\begin{proof}
+A span covers its block under $D$ and also its entire child under $C$, when linked. Query all spans for $F$. For $E$, take the first, third and subsequent odd blocks on each path starting at its highest price.
+
+For the converse, all top-price occurrences in a query interval belong to a single block. Its $D$ set therefore covers at most one representative. The extra part of $C$ can cover at most one more, since all unit-lower occurrences before the first queried top belong to one block. If both representatives occur, the top one is the first top in the whole span. The other must belong to its linked child. No two representatives of the chosen odd blocks can then be covered together. Theorem~\ref{t:cover} gives equality.
+\end{proof}
+
+\topic{Why first occurrences matter}
+For prices $(1,0,1)$ the interval $[1,2]$ covers two blocks despite the absence of a link. It misses the representative at index zero. Only the claim about pairs of representatives is required.
+
+\topic{The scan}
+Maintain active blocks on a stack of strictly decreasing prices, each storing its latest occurrence. On reading $v$ at $i$, pop smaller prices and close their spans at $i-1$. If the top now equals $v$, update its latest occurrence and continue. Otherwise create a block starting its span just after the surviving top's latest occurrence, or at zero for an empty stack. Link it to the last popped block if that price was $v-1$, then push it. Close survivors at $n-1$.
+
+The stack retains exactly the seen blocks with no greater price since their last occurrence. Thus the surviving greater price gives the nearest greater index to the left, and the last pop, if any, is the largest price in the prefix of the new span. Parents are created later, so reverse creation order suffices for pairing. Each block enters and leaves at most once. We count unit-cost comparisons and arithmetic, with $O(n+L)$ work to form $c$.
+
+\newpage
+\sect{An order change can erase all adaptive savings}\label{s:nest}
+Take the prices $4j,4j+1$ for $0\le j<m$, with $m\ge1$. Use them in two orders
+\[
+\begin{array}{rl}
+ \text{sorted} & (0,1,\ 4,5,\ \ldots,\ 4m-4,4m-3),\\[2pt]
+ \text{nested} & (4m-4,\ldots,4,0,\ 1,5,\ldots,4m-3).
+\end{array}
+\]
+Equivalently, the nested order lists the multiples of four in descending order and then the remaining prices in ascending order. Both schedules are feasible at every window length. The total descent of the nested one equals its initial price.
+
+The multiset held fixed is that of window prices $c_i$. The underlying slot deductions $d_t$ can differ even as multisets. At $m=L=2$ the sorted prices $(0,1,4,5)$ come from $(0,0,1,3,2)$ and the nested prices $(4,0,1,5)$ come from $(4,0,0,1,4)$.
+
+\begin{thm}\label{t:order}
+For unrestricted or ternary inputs, with intervals or all subsets, both orders have $E=m$ and $F=2m$. The sorted order has $A=m+1$. The nested order has $A=2m$.
+\end{thm}
+\begin{proof}
+Every $D$ set is a singleton. Every $C$ set has size at most two. In either order the interval between $4j$ and $4j+1$ covers both endpoints under $C$, so Theorem~\ref{t:cover} gives $E$ and $F$. The sorted claim for $A$ follows from the monotone argument in Sections~\ref{s:up} and~\ref{s:pivot} with $m$ runs of size two.
+
+For the nested order give the left half adjusted value $H$ and the right half $H+1$. The raw totals minus $H$ are the distinct numbers $4j$ on the left and $4j+2$ on the right. All pairwise distances are at least two. The target is $(H+1,m)$.
+
+Make $2m$ alternative inputs by raising one adjusted value by one. A left raise creates an earlier tie and a right raise increases the peak. Each is feasible by Lemma~\ref{l:lift}. The raise never changes the raw ranking, so a query can see it only by reporting that very index as its winner. Any index absent from the winners along the baseline path gives an alternative with identical transcript and different target. Thus the path has length at least $2m$.
+\end{proof}
+\topic{The six-window case}
+With $H=1$ the nested prices $(8,4,0,1,5,9)$ give raw totals $(9,5,1,3,7,11)$. The three bracket queries in Figure 1 report starts 5, 4 and 3, all with adjusted value 2. Raising any of starts 0, 1 or 2 leaves all three reports intact but moves the first peak. Even the best fully adaptive strategy can be forced to query six times.
+
+\topic{Two different ratios}
+On the nested family $A/E=2$ and $F/A=1$. On the sorted family $A/E=1+1/m$ and $F/A$ tends to two. Since their product is at most two under prefix truncation, large gains from adaptation and a large remaining timestamp cost cannot occur independently.
+
+\newpage
+
+\sect{One follow-up for sorted prices}\label{s:up}
+Assume nondecreasing prices. Each distinct price now gives a single block, called a level. Its span begins at zero and the links join consecutive levels within each unit-gap run. Thus $F=k$ and $E=q$ for intervals. The subset lower bounds also follow below.
+
+\topic{One report per pair of levels}
+Within each run, pair levels left to right and leave a final singleton if needed. Each group of one or two levels occupies a contiguous interval of starts. Query this interval by extending its right endpoint by $L-1$ raw slots. These $q$ reports can be requested in parallel.
+
+Within a group with levels $a$ and $a+1$, let $u$ and $w$ be the respective original level maxima. In a raw tie the earlier level wins. If $u\ge w$, then $u-a>w-(a+1)$. If $u<w$, integrality gives $u\le w-1$, hence
+\[
+                 u-a\ \le\ w-(a+1).
+\]
+In either case, a reply $(s_j,j)$ gives the group's adjusted value $s_j-c_j$. This also holds for a singleton. We obtain $V$ by maximizing these values.
+
+\topic{Resolving the first start}
+Take the earliest group with value $V$. When the reply identifies a singleton or the lower level of a pair, its start is already correct. Otherwise query the lower level alone. If its adjusted value is $V$, use the returned start. If it falls short, keep the original start. Within a level a constant deduction preserves all ties. This uses at most $q+1$ reports. Asking separately for every level also gives both outputs in one batch of size $k$.
+
+\topic{Two known values}
+If the final run is even, the previous strategy already suffices. If it is odd, reserve the final singleton. Ask the other $q-1$ groups first. When any reaches $H+1$, a later group cannot win the time tie. Resolve the earliest winning group with at most one follow-up. Otherwise spend the last report on the reserved singleton. Return its start if it reaches $H+1$ and return start zero if all starts have value $H$. This also handles an empty first batch.
+
+\begin{center}
+\includegraphics[width=0.98\linewidth]{levels.pdf}
+\end{center}
+{\small\textbf{Figure 2.} Eight distinct levels form runs of sizes 3, 4 and 1. The five boxes give a value batch. The bottom rows show the hard input and six separate changes used in Section~\ref{s:pivot}. Each change applies to every start at its level. The boxed level 1 is the pivot. With the binary promise, reserve the last box instead.\par}
+
+\newpage
+\sect{Lower bounds on a single execution}\label{s:pivot}
+Assume prices are still nondecreasing. Choose an integer pivot $p$ and use the baseline $y_i=H+\ind\{c_i\ge p\}$. For each level $a$ in a selected set $S$, form a separate alternative. Lower the pivot level by one if $a=p$, and otherwise raise level $a$ by one. Every baseline and alternative has at most one unit of total downward variation, so Lemma~\ref{l:lift} applies. A pivot above all levels gives a flat baseline.
+
+\begin{lem}\label{l:single}
+Suppose no two distinct levels of $S\setminus\{p\}$ differ by one. Each query on the baseline can distinguish at most one of these alternatives.
+\end{lem}
+\begin{proof}
+The baseline reply comes from the highest selected level $j$. A change at $j$ can be seen. A change below $j$ can affect the reply only by raising a level at raw distance one. The sole candidate is $j-1$, and only if neither $j$ nor $j-1$ is the pivot. Indeed the step adds an extra unit of distance on entering the pivot, and we only lower the pivot itself. If both $j$ and $j-1$ could matter they would be consecutive nonpivot members of $S$, contrary to the hypothesis. This reasoning also allows queries selecting only part of a level.
+\end{proof}
+For all subsets, $F=k$ since a query has a single highest price and a query per level suffices. Whenever each alternative changes the target, the baseline path must have length at least $|S|$. Otherwise the entire reply sequence is unchanged for a missed alternative, contradicting exactness.
+
+\topic{Value alone}
+Take $p$ above all levels. Select alternating levels starting from the first in each run. The resulting $q$ alternatives each raise the peak from $H$ to $H+1$. This proves the value lower bound within the binary class.
+
+\topic{Value and time}
+If $q=k$ the value bound suffices. Otherwise choose any run of size $r\ge2$. Use its first level as pivot for even $r$ and its second for odd $r$. Select $p$ itself and alternating levels starting afresh in each remaining run or run fragment on either side. Distinct runs have gaps of at least two. For $r=2t$ the chosen run contributes $1+t$ levels. For $r=2t+1$ it contributes $1+1+t$. Thus $|S|=q+1$.
+
+The baseline first reaches $H+1$ at the pivot. Raising an earlier level moves the first maximum earlier. Lowering the pivot removes this first winner. Raising a later level increases the value to $H+2$. These alternatives prove the three-value and unrestricted lower bounds.
+
+\topic{Binary lower bound}
+Choose the highest level as pivot. The baseline reaches $H+1$ only on that level. Select it, then take alternating levels in each run of the remaining prefix. Lowering the pivot drops the value and raising any selected earlier level moves the first winner earlier. All these inputs use only $H$ and $H+1$. Writing $r=r_b$, the last run contributes
+\[
+  1+\ceil{(r-1)/2}=\ceil{r/2}+\ind\{r\text{ even}\}.
+\]
+The other runs contribute their usual counts. Lemma~\ref{l:single} now gives the remaining lower bound, completing the proof of Theorem~\ref{t:main}. \hfill$\square$
+
+\newpage
+\sect{How the interface changes the cost}
+\topic{Keeping just the number}
+If only the raw maximum is disclosed, the value costs $\tau(D)$ even with adaptation. Indeed for a query with top price $a$ the number $\max_{j\in Q}s_j-a$ is at most $V$ and at least $y_i$ for all $i\in D(Q)$. A $D$ cover suffices. On the flat adjusted baseline a unit raise changes the reported number exactly on $D(Q)$, forcing such a cover. If the \emph{latest} witness is reported, the value instead costs $\tau(C')$, where the extra unit-lower positions lie after the last top price. Reverse the order in the value proof. On nondecreasing prices both variants therefore cost $k$ even with all subsets.
+
+The numeric claim concerns $V$ alone. With prices $(0,0)$ the inputs $(2,1)$ and $(1,2)$ give the same numeric maximum and opposite first winners. A singleton also leaves the other start unknown. One numeric report suffices for the value but two are needed for the pair.
+
+Tie conventions differ in real interfaces. InfluxDB's \href{https://docs.influxdata.com/influxdb3/core/reference/influxql/functions/selectors/}{InfluxQL TOP} favors the earliest timestamp on tied maxima. Prometheus documents \href{https://prometheus.io/docs/prometheus/latest/querying/functions/}{\texttt{ts\_of\_max\_over\_time}} as returning the last maximizing float sample's timestamp. These examples illustrate tie direction alone. Neither service is assumed to expose exactly this oracle.
+
+\topic{Changing the grid}
+For $n=2m$ set $d_t=\lfloor t/L\rfloor$. Then $c_0=0$ and $d_{i+L}-d_i=1$, so $c_i=i$. With integer readings the adaptive pair costs $m+1$ and the value costs $m$ \cite{kit}. Permit half-unit readings and express everything in half units. Prices are now $0,2,\ldots,4m-2$. Even the value requires $2m$ reports. This comparison uses the unrestricted class on each grid.
+
+\topic{Allowing arbitrary subsets}
+Now $F=k$. For $E$ define a strict partial order on starts by
+\[
+ i\prec j\quad\Longleftrightarrow\quad
+ c_j\ge c_i+2\quad\text{or}\quad(c_j=c_i+1\text{ and }i>j).
+\]
+Two strict steps increase price by at least two, proving transitivity. Every $C(Q)$ is an antichain. Conversely an antichain uses at most two adjacent price levels and all lower positions precede all higher ones. Querying that set covers it. Therefore $E$ is the height of this order by Mirsky's theorem \cite{mirsky}. Indeed a chain needs one set per member and grouping by longest chain length ending at each start attains this bound. At prices $(0,2,0)$, arbitrary subsets reduce $E$ from three to two by joining the endpoints.
+
+\begin{prop}\label{p:rnd}
+For binary inputs and interval queries, with error at most $\epsilon\in[0,1/2]$ on each input, the minimum worst-case expected cost for $V$ is $(1-2\epsilon)E$.
+\end{prop}
+\begin{proof}
+Couple the flat input with each of the $E$ single raises at the packed representatives of Theorem~\ref{t:stack}, using the same random bits. Both answers for a given pair are correct with probability at least $1-2\epsilon$. On this event their transcripts must diverge. A query on the flat path distinguishes at most one packed raise. Summing the probabilities gives the claimed lower bound on expected flat-path length. For equality, run the exact strategy with probability $1-2\epsilon$ and otherwise guess uniformly between the two possible values.
+\end{proof}
+
+\newpage
+\sect{Which parts follow from earlier work?}
+\topic{Demand simulation}
+Regard each start as an item with value $s_i$ and price $c_i$. A unit-demand valuation on a nonempty set returns its highest item value. We also receive the first attaining item. Our task is one priced choice with exact utility, fixed tie order and no outside option. Blumrosen and Nisan compare value and demand access \cite{demand}. Goldberg, Lock and Marmolejo-Coss\'io \cite[Section 3]{learn} already simulate a \emph{single} demand query with polynomially many valuation queries for strong substitutes. Here we ask for the exact budget on a narrower valuation class with extra information in each answer.
+
+The XOS oracle of Dobzinski, Nisan and Schapira \cite{xos} returns a maximizing additive clause. For the representation with one clause per item, each supported only at that item with weight $s_i$, a positive maximizing clause identifies an unpriced winner. An arbitrary maximizing clause need not enforce our tie rule. At zero, an in-set label can also carry information absent from a zero clause.
+
+\topic{Max-plus covers}
+Tsiamis and Maragos \cite[Theorem 1]{tropical} turn sparse exact max-plus solutions into set covers. In our numeric problem a fixed decoder of the form
+\[
+              \max_{Q}\left(\max_{i\in Q}s_i + z_Q\right)
+\]
+can match coefficients by solving $\max_{Q\ni i}z_Q=-c_i$ for every $i$. The largest feasible $z_Q$ is $-\max_{j\in Q}c_j$, tight exactly on $D(Q)$. Thus the numeric cover has an established algebraic interpretation. The flat-input proof also rules out savings from arbitrary adaptive decoding. The reported winner changes the relevant set to $C(Q)$.
+
+\topic{Geometry and data structures}
+For a given $i$, the endpoint pairs $(l,r)$ with $i\in C([l,r])$ form a rectangle. Its left coordinate ranges from one past the nearest earlier price greater than $c_i$ up to $i$. Its right coordinate ranges from $i$ to one before the next price at least $c_i+2$. Missing neighbors give the array boundaries. This follows by ruling out higher prices to the left and a gap of two to the right. These rectangles meet the diagonal, a setting studied in \cite{rect}. The proof in Section~\ref{s:stack} exploits their price structure. The scan uses standard Cartesian-tree ideas \cite{vui,cart} and nearest-greater comparisons. Classical range-minimum encodings \cite{rmq} allow preprocessing the data, which our caller cannot do.
+
+\topic{Reports in rounds}
+Selection by parallel comparisons \cite{top}, Boolean group inequalities \cite{group} and first-defective queries \cite{cascade} give different reply alphabets or targets. Our separation counts reports containing both a number and a designated winner. Its scope depends on both.
+
+\newpage
+\sect{Checks, failed conjectures and limits}
+\topic{Exact games}
+For $L=1$ enumerate adjusted vectors over two or three consecutive values starting at 1. A query partitions the vectors by report. A fixed batch must separate every pair with different targets. We solve the resulting minimum hitting problem. For adaptation let $T(S)=0$ if the remaining vectors $S$ have a common target. Otherwise
+\[
+   T(S)=1+\min_Q\max_{R\in\mathcal P_Q(S)}T(R),
+\]
+where $\mathcal P_Q(S)$ is the partition into nonempty reply classes and the minimum excludes queries with just one class. Singletons guarantee progress. A common translation preserves reply partitions and target equalities.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrp{2.95in}@{}}
+\toprule
+Check & Cases & What was compared\\
+\midrule
+Monotone games & 549 & All four optima in Theorem~\ref{t:main}, using subsets\\
+Any order & 480 & Both value costs, fixed pair, bounds on $A$\\
+Sorted vs.\ nested & 12 & Exact ternary costs on both query families\\
+Stack certificates & 21,844 & Coverage and packing against each interval\\
+Slot feasibility & 1,452 & Lemma~\ref{l:lift} versus direct enumeration\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small The rows overlap. The counts describe finite checks, not independent replications.\par}
+\topic{Discovery}
+In the first 121 binary games, 50 contradicted applying the unrestricted formula to two values. They motivated the last-run rule. The 549 games comprise 428 binary and 121 ternary cases, with a second interval solver agreeing on 80 small cases. Both alternative disclosures agreed on all 549. The monotone strategy also passed 885,720 residual-slot traces.
+
+\topic{Scope of the new tests}
+All price strings over $\{0,1,2\}$ through length four were tested on both alphabets and both query families. The 240 interval cases also checked numeric and latest replies. We tested both orders in Theorem~\ref{t:order} through $m=3$. Geometry alone was checked through length seven over $\{0,1,2,3\}$. Feasibility used totals through two, $n\le5$ and $L\le4$. Another 524 traces instantiated the nested alternatives or baseline, including $m=50$. The restricted queries in Section 4 and numeric pair example in Section 9 have separate small checks.
+
+\topic{Practical limits}
+A service that computes the priced answer directly needs only one response. A second round can increase latency. The model assumes exact scores, known deductions and an immutable snapshot. A separate replay in the earlier software \cite{kit} used two CoSSMic properties \cite{data}. A cyclic planner tied block first fit on report count in all 925 simulated settings. That comparison used different schedules and did not test the order separation. No field savings follow.
+
+For illustration, charge $C$ per report and $R$ per round with no other costs. On the sorted 100-window example, compare a particular two-round plan at $51C+2R$ in the worst case to a fixed batch at $100C+R$. The former is cheaper exactly when $49C>R$. A provider charging per byte scanned would require a different comparison.
+
+\newpage
+\sect{Reproduction and attribution}
+The \href{https://doi.org/10.5281/zenodo.25609398}{software release} \cite{kit} covers the earlier even ramp, including the integer protocol and half-unit lower bound. This paper extends the analysis. From the ancillary directory, run \checkref{python3 -IBS orders.py} for the arbitrary-order games and \checkref{python3 -IBS check.py extended} for the monotone games. See \checkref{README.txt} for all modes, ranges and Lean 4.24.0 commands.
+
+\topic{Formal scope}
+\checkref{Nested.adaptiveLower} proves the $2m$ lower bound on nested totals for well-founded deterministic decision trees with subset queries. \checkref{Charge.lean} verifies the local dominance and reply-change tests behind the two covers. \checkref{Levels.lean} checks the sufficient slot construction, selected transcript arguments with supplied witnesses, pair arithmetic and parity identities. The path algorithm and its optimality, exact feasibility criterion and general strategy assembly remain paper proofs.
+
+\topic{Research record}
+Kamden Higgs directed the investigation and its focus on testable limits. OpenAI Codex and its agents developed arguments, text, software, Lean proofs and tests. Gemini reviewed a draft. Claude and ChatGPT critiqued selected arguments. This AI-assisted work has not received independent peer review.
+
+\begingroup\small
+\begin{thebibliography}{14}\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{kit} K. Higgs. The Price of a Peak. Software v0.1.0, 2026. \href{https://doi.org/10.5281/zenodo.25609398}{Zenodo 25609398}.
+\bibitem{mirsky} L. Mirsky. \href{https://doi.org/10.1080/00029890.1971.11992886}{A dual of Dilworth's decomposition theorem}. Amer.\ Math.\ Monthly, 1971.
+\bibitem{demand} L. Blumrosen and N. Nisan. \href{https://doi.org/10.1137/050641181}{On the computational power of demand queries}. SIAM J.\ Comput., 2009.
+\bibitem{learn} P. W. Goldberg, E. Lock and F. Marmolejo-Coss\'io. \href{https://doi.org/10.1145/3546604}{Learning strong substitutes demand via queries}. \ax{2005.01496}.
+\bibitem{xos} S. Dobzinski, N. Nisan and M. Schapira. \href{https://doi.org/10.1287/moor.1090.0436}{Approximation algorithms for combinatorial auctions with complement-free bidders}. Math.\ Oper.\ Res., 2010.
+\bibitem{tropical} A. Tsiamis and P. Maragos. \href{https://doi.org/10.1007/s10626-019-00281-1}{Sparsity in max-plus algebra and systems}. \ax{1801.09850}.
+\bibitem{rect} J. R. Correa, L. Feuilloley, P. P\'erez-Lantero and J. A. Soto. Independent and hitting sets of rectangles intersecting a diagonal line. \ax{1309.6659}.
+\bibitem{vui} J. Vuillemin. \href{https://doi.org/10.1145/358841.358852}{A unifying look at data structures}. Commun.\ ACM 23, 229--239, 1980.
+\bibitem{cart} G. E. Blelloch and J. Shun. \href{https://jshun.csail.mit.edu/alenex2011.pdf}{A simple parallel Cartesian tree algorithm}. ALENEX, 2011.
+\bibitem{rmq} P. Davoodi, G. Navarro, R. Raman and S. S. Rao. Encoding range minimum queries. \ax{1311.4394}.
+\bibitem{top} M. Braverman, J. Mao and Y. Peres. Sorted top-$k$ in rounds. \href{https://proceedings.mlr.press/v99/braverman19a.html}{COLT, PMLR 99}, 2019.
+\bibitem{group} A. Liyanage, B. Mumey and B. Sopp. Fast order statistics with group inequality testing. \ax{2507.12634}.
+\bibitem{cascade} W. Mirza, N. Karamchandani and N. Balachandran. Cascaded group testing. \ax{2405.17917}.
+\bibitem{data} Open Power System Data. \href{https://data.open-power-system-data.org/household_data/2020-04-15/}{Household Data}, 2020-04-15. Sources include CoSSMic. Attribution and transformations in \cite{kit}.
+\end{thebibliography}
+\endgroup
+\end{document}

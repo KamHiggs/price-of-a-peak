@@ -1,0 +1,13 @@
+b489ce1959524cd9550a2dfd71a59d9e2f0594005d0064cf45f49dd23408a874  ./LICENSE-MIT
+a28e063b6895ca58d4939ad8b1e07f339f6867ae59965bb3171eb5b7b6b41e52  ./README.md
+3e9c69983c182f8745dd1ef9348ca9781e88336aca905139f4ad983e470e1916  ./order.html
+06f85a636f54f7b10f6ca92b1f2afb6ba7d72b0af390fb52838e36c13d35aa9b  ./price-of-a-peak.pdf
+71ce7c1aa904df1200cbddde30e247c02509ede632168a86ff7f5fcee69b34b3  ./source/anc/Charge.lean
+76ebe2bd0144bbec648dbc1ab02a348f6e584e87a31f68772a07b33e8409bc45  ./source/anc/Levels.lean
+4a629dd1e1b943a3e152203ef19af1936fc601cb86b62e6f5ee16046264e02d7  ./source/anc/Nested.lean
+d07fac5ec572ee7172458ed3abb23953b0f17391787f1a0fe1f5f20f69c7b15c  ./source/anc/README.txt
+e888f3ef540127ce85a0a99a6b30ec0a284b3aa220a01474ef86e06a24fd466b  ./source/anc/check.py
+7d2be8b9361aa25110906ba544ee7bea9741ef93df8b9bb3617218f05ca41002  ./source/anc/orders.py
+fdb0adb467ae7f1076996ca8c189ecc08597a7a8f65e9597554725b59c37a6ad  ./source/levels.pdf
+a6adee0657d7fdfc831df5a7b46efe94c38c2fef9afedcd8b91755d3ef7a50ba  ./source/main.tex
+c7f05f4d3abceeffd20d0023d96ff861132b0e4fe2b4a1e164ee4be17dd17f2a  ./source/order.pdf
